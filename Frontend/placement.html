@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Opportunities | Nexora Campus</title>
+
+<style>
+:root {
+    --purple:#7952d6;
+    --dark-purple:#392c91;
+    --pink:#f17c9f;
+    --text:#45477f;
+    --muted:#69709b;
+    --border:#f0e1f5;
+}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body {
+    min-height:100vh;
+    color:var(--text);
+    background:
+      radial-gradient(ellipse at top left,#ffe8df 0%,transparent 42%),
+      radial-gradient(ellipse at top right,#f0e3ff 0%,transparent 43%),
+      linear-gradient(135deg,#fff9f6,#fff4f8 55%,#faf4ff);
+}
+nav {
+    background:#ffffffed;
+    padding:16px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 4px 20px #6f4c960f;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.logo {
+    font-size:21px;
+    font-weight:bold;
+    color:var(--purple);
+}
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:17px;
+    flex-wrap:wrap;
+}
+.nav-links a {
+    color:#50558d;
+    text-decoration:none;
+    font-size:13px;
+}
+.nav-links a:hover,.nav-links a.active {color:var(--purple)}
+.nav-links .logout {
+    background:linear-gradient(135deg,#ff8b9d,#ed6593);
+    color:white;
+    padding:9px 15px;
+    border-radius:9px;
+    font-weight:bold;
+}
+.hero {
+    padding:48px 20px;
+    text-align:center;
+    background:linear-gradient(110deg,#ffe1d9cc,#f8e7ffdb,#ffe1f0cc);
+    border-bottom:1px solid var(--border);
+}
+.hero-tag {
+    color:#a16bda;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+.hero h1 {
+    color:var(--dark-purple);
+    font-size:clamp(28px,4vw,39px);
+    margin-bottom:12px;
+}
+.hero p {color:var(--muted);line-height:1.7}
+.container {
+    width:92%;
+    max-width:1150px;
+    margin:35px auto 45px;
+}
+.section-heading {
+    text-align:center;
+    margin:35px 0 25px;
+}
+.section-heading h2 {
+    color:var(--dark-purple);
+    font-size:25px;
+    margin-bottom:9px;
+}
+.section-heading p {color:var(--muted);line-height:1.7}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+    margin-bottom:30px;
+}
+.stat {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 5px 18px #67488d0c;
+}
+.stat strong {
+    display:block;
+    color:var(--purple);
+    font-size:27px;
+    margin-bottom:6px;
+}
+.stat span {font-size:13px;color:var(--muted)}
+.companies {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:23px;
+}
+.card {
+    background:#ffffffed;
+    padding:25px 22px;
+    border-radius:18px;
+    border:1px solid #f0e2f2;
+    border-top:4px solid #a58be9;
+    box-shadow:0 7px 23px #67488d12;
+    transition:.25s;
+}
+.card:nth-child(3n+2){border-top-color:#f18baa}
+.card:nth-child(3n){border-top-color:#c2a1ec}
+.card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 13px 28px #67488d20;
+}
+.company-icon {
+    width:54px;height:54px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#f0e5ff,#ffe8f0);
+    border-radius:15px;
+    font-size:27px;
+    margin-bottom:17px;
+}
+.card h2 {
+    color:var(--dark-purple);
+    font-size:20px;
+    margin-bottom:12px;
+    overflow-wrap:anywhere;
+}
+.job-role {
+    color:var(--purple);
+    font-weight:bold;
+    margin-bottom:15px;
+}
+.card p {
+    color:var(--muted);
+    line-height:1.7;
+    font-size:13px;
+    margin-bottom:7px;
+}
+.card p b {color:#50558d}
+.skill-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:13px 0 19px;
+}
+.skill {
+    background:#f3eaff;
+    color:#7952c9;
+    border:1px solid #e8dafa;
+    border-radius:20px;
+    padding:6px 10px;
+    font-size:12px;
+}
+.apply-btn {
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:10px;
+    background:linear-gradient(135deg,#9465df,#7952d6);
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+.apply-btn:hover {filter:brightness(1.06)}
+.apply-btn:disabled {opacity:.65;cursor:not-allowed}
+.status {
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+    background:#f3eaff;
+    color:#7952c9;
+}
+.status.Selected {background:#dcfce7;color:#15803d}
+.status.Rejected {background:#fee2e2;color:#b91c1c}
+.status.Shortlisted {background:#dbeafe;color:#1d4ed8}
+.status.Under-Review {background:#fef3c7;color:#92400e}
+.application-list {
+    display:grid;
+    gap:13px;
+}
+.application-item {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.application-item h3 {
+    color:var(--dark-purple);
+    font-size:16px;
+    margin-bottom:6px;
+}
+.application-item p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+.empty,.loading {
+    text-align:center;
+    padding:30px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    color:var(--muted);
+    grid-column:1/-1;
+}
+.back-wrap {text-align:center;margin-top:35px}
+.back {
+    display:inline-block;
+    padding:13px 25px;
+    background:linear-gradient(135deg,#9361dc,#7850cc);
+    color:white;
+    border-radius:10px;
+    font-weight:bold;
+    text-decoration:none;
+}
+.toast {
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:100;
+    max-width:350px;
+    padding:14px 19px;
+    border:1px solid #f1d8f4;
+    border-radius:12px;
+    color:#493584;
+    background:linear-gradient(135deg,#fff0f5,#f1e8ff);
+    box-shadow:0 10px 28px #67488d29;
+    display:none;
+}
+.toast.show {display:block}
+footer {
+    background:linear-gradient(110deg,#ffebe3,#faf0ff,#f6e6ff);
+    border-top:1px solid var(--border);
+    color:#6f65a8;
+    text-align:center;
+    padding:25px 15px;
+    line-height:1.9;
+    font-size:13px;
+}
+footer strong {color:var(--purple)}
+@media(max-width:900px) {
+    .companies {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+    nav {justify-content:center}
+    .nav-links {justify-content:center;gap:12px}
+    .companies {grid-template-columns:1fr}
+    .stats {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+    <div class="logo">🎓 Nexora Campus</div>
+    <div class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="marks.html">Marks</a>
+        <a href="attandance.html">Attendance</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="placement.html" class="active">Placement</a>
+        <a href="report.html">Report</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="logout" onclick="logout()">Logout</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-tag">BUILD YOUR FUTURE</div>
+    <h1>💼 Placement Opportunities</h1>
+    <p>Explore career opportunities and apply for suitable jobs and internships.</p>
+</header>
+
+<main class="container">
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="totalJobs">0</strong>
+            <span>Available Opportunities</span>
+        </div>
+        <div class="stat">
+            <strong id="totalApplied">0</strong>
+            <span>My Applications</span>
+        </div>
+        <div class="stat">
+            <strong id="totalSelected">0</strong>
+            <span>Selected Applications</span>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <h2>Explore Career Opportunities</h2>
+        <p>Choose a role that matches your skills and career goals.</p>
+    </div>
+
+    <section class="companies" id="jobsContainer">
+        <div class="loading">Loading placement opportunities...</div>
+    </section>
+
+    <div class="section-heading">
+        <h2>📋 My Applications</h2>
+        <p>Track the status of the opportunities you have applied for.</p>
+    </div>
+
+    <section class="application-list" id="applicationsContainer">
+        <div class="loading">Loading your applications...</div>
+    </section>
+
+    <div class="back-wrap">
+        <a href="dashboard.html" class="back">← Back to Dashboard</a>
+    </div>
+
+</main>
+
+<footer>
+    <strong>Nexora Campus</strong><br>
+    Smart Student Performance &amp; Placement Management System<br>
+    B.Sc. Computer Science Final Year Project<br>
+    © 2026 Nexora Campus. All Rights Reserved.
+</footer>
+
+<script>
+"use strict";
+
+const API_BASE = "http://127.0.0.1:5000";
+const student = JSON.parse(localStorage.getItem("student") || "null");
+
+let jobs = [];
+let myApplications = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[char];
+    });
+}
+
+function showToast(text) {
+    const toast = document.getElementById("toast");
+    toast.textContent = text;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+async function apiRequest(path, options = {}) {
+    const studentToken = sessionStorage.getItem("studentToken");
+
+    if (!studentToken) {
+        alert("Your session has expired. Please login again.");
+        window.location.href = "login.html";
+        throw new Error("Student login required.");
+    }
+
+    const response = await fetch(API_BASE + path, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + studentToken,
+            ...(options.headers || {})
+        }
+    });
+
+    let result;
+    try {
+        result = await response.json();
+    } catch {
+        throw new Error("Server returned an invalid response.");
+    }
+
+    if (!response.ok || result.success === false) {
+        throw new Error(result.message || "Request failed.");
+    }
+
+    return result;
+}
+
+function getAppliedPlacementIds() {
+    return new Set(myApplications.map(item => Number(item.placement_id)));
+}
+
+function renderJobs() {
+    const container = document.getElementById("jobsContainer");
+
+    if (!jobs.length) {
+        container.innerHTML =
+            '<div class="empty">No placement opportunities are available right now.</div>';
+        return;
+    }
+
+    const appliedIds = getAppliedPlacementIds();
+
+    container.innerHTML = jobs.map(job => {
+        const alreadyApplied = appliedIds.has(Number(job.id));
+        const skills = (job.skills || "")
+            .split(",")
+            .map(skill => skill.trim())
+            .filter(Boolean);
+
+        return `
+        <article class="card">
+            <div class="company-icon">💼</div>
+            <h2>${escapeHTML(job.company)}</h2>
+            <div class="job-role">${escapeHTML(job.role)}</div>
+
+            <p><b>Minimum CGPA:</b> ${escapeHTML(job.min_cgpa)}</p>
+            <p><b>Location:</b> ${escapeHTML(job.location)}</p>
+            <p><b>Package:</b> ${escapeHTML(job.package || "Not specified")}</p>
+            <p><b>Description:</b> ${escapeHTML(job.description || "No description available.")}</p>
+            <p><b>Required Skills:</b></p>
+
+            <div class="skill-tags">
+                ${skills.length
+                    ? skills.map(skill => `<span class="skill">${escapeHTML(skill)}</span>`).join("")
+                    : '<span class="skill">Skills not specified</span>'}
+            </div>
+
+            <button class="apply-btn"
+                ${alreadyApplied ? "disabled" : ""}
+                onclick="applyForPlacement(${Number(job.id)}, this)">
+                ${alreadyApplied ? "Already Applied ✓" : "Apply Now →"}
+            </button>
+        </article>`;
+    }).join("");
+}
+
+function renderApplications() {
+    const container = document.getElementById("applicationsContainer");
+
+    document.getElementById("totalJobs").textContent = jobs.length;
+    document.getElementById("totalApplied").textContent = myApplications.length;
+    document.getElementById("totalSelected").textContent =
+        myApplications.filter(app => app.status === "Selected").length;
+
+    if (!myApplications.length) {
+        container.innerHTML =
+            '<div class="empty">You have not applied for any opportunity yet.</div>';
+        return;
+    }
+
+    container.innerHTML = myApplications.map(app => {
+        const statusClass = String(app.status || "Applied").replace(/\s+/g, "-");
+
+        return `
+        <article class="application-item">
+            <div>
+                <h3>${escapeHTML(app.company)} — ${escapeHTML(app.role)}</h3>
+                <p>Location: ${escapeHTML(app.location)}</p>
+                <p>Package: ${escapeHTML(app.package || "Not specified")}</p>
+                <p>Applied on: ${escapeHTML(app.applied_at || "Recently")}</p>
+            </div>
+            <span class="status ${escapeHTML(statusClass)}">
+                ${escapeHTML(app.status)}
+            </span>
+        </article>`;
+    }).join("");
+}
+
+async function loadPlacementData() {
+    if (!student || !student.id) {
+        alert("Please login first to view placement opportunities.");
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+        const [jobResult, applicationResult] = await Promise.all([
+            apiRequest("/placements"),
+            apiRequest("/applications/student/" + Number(student.id))
+        ]);
+
+        jobs = jobResult.placements || [];
+        myApplications = applicationResult.applications || [];
+
+        renderJobs();
+        renderApplications();
+
+    } catch (error) {
+        document.getElementById("jobsContainer").innerHTML =
+            '<div class="empty">Could not load opportunities. ' +
+            escapeHTML(error.message) + '</div>';
+
+        document.getElementById("applicationsContainer").innerHTML =
+            '<div class="empty">Could not load your applications.</div>';
+    }
+}
+
+async function applyForPlacement(placementId, button) {
+    if (!student || !student.id) {
+        showToast("Please login first.");
+        return;
+    }
+
+    if (button.disabled) return;
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const result = await apiRequest("/applications", {
+            method:"POST",
+            body:JSON.stringify({
+                student_id:Number(student.id),
+                placement_id:Number(placementId)
+            })
+        });
+
+        showToast(result.message || "Application submitted successfully!");
+
+        await loadPlacementData();
+
+    } catch (error) {
+        showToast(error.message);
+        button.disabled = false;
+        button.textContent = "Apply Now →";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("student");
+    localStorage.removeItem("rememberedEmail");
+    sessionStorage.removeItem("studentToken");
+    window.location.href = "login.html";
+}
+
+loadPlacementData();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Nexora Campus</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #FFF0E9, #F8DCE8, #FCE8DF);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    z-index: -1;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    background: #F4C7B8;
+    top: -100px;
+    left: -80px;
+    opacity: 0.6;
+}
+
+body::after {
+    width: 350px;
+    height: 350px;
+    background: #E9B7CD;
+    bottom: -150px;
+    right: -100px;
+    opacity: 0.55;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 40px 35px;
+    border-radius: 24px;
+    box-shadow: 0 20px 55px rgba(158, 91, 103, 0.17);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.9);
+}
+
+.icon {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 18px;
+    background: linear-gradient(135deg, #F8DCE2, #F4C7B8);
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px;
+    box-shadow: 0 8px 20px rgba(198,111,120,0.15);
+}
+
+h1 {
+    color: #994D60;
+    margin-bottom: 8px;
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #A77D80;
+    margin-bottom: 30px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    color: #624B51;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #EBD6D8;
+    border-radius: 11px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    background: #FFFAF9;
+    color: #49343B;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #C66F78;
+    box-shadow: 0 0 0 4px rgba(198,111,120,0.12);
+    background: #FFFFFF;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #D9848C, #B95E73);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(185,94,115,0.22);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(185,94,115,0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.back {
+    display: inline-block;
+    margin-top: 24px;
+    text-decoration: none;
+    color: #B45D73;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.back:hover {
+    color: #843D55;
+}
+
+.error {
+    color: #C03950;
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer {
+    color: #B49A9C;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 32px 23px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="icon">👩‍💼</div>
+
+    <h1>Admin Login</h1>
+
+    <p class="subtitle">Nexora Campus</p>
+
+    <form onsubmit="adminLogin(event)">
+
+        <label for="username">Admin Username</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter admin username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter admin password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit">🔐 Sign In as Admin</button>
+
+    </form>
+
+    <p id="error" class="error" role="alert"></p>
+
+    <a href="index.html" class="back">← Back to Home</a>
+
+    <p class="footer">Nexora Campus · Admin Portal</p>
+
+</div>
+
+<script>
+async function adminLogin(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    error.textContent = "";
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/admin-login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Login failed.");
+        }
+
+        sessionStorage.setItem("adminToken", data.token);
+        window.location.href = "admin-dashboard.html";
+
+    } catch (err) {
+        error.textContent = err.message || "Backend connection failed.";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Nexora Campus</title>
+
+<style>
+:root {
+    --purple:#7c3aed;
+    --pink:#ec4899;
+    --dark:#17112d;
+    --muted:#77718c;
+}
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+body {
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 15%,#f5d0fe,transparent 32%),
+      radial-gradient(circle at 90% 85%,#ddd6fe,transparent 35%),
+      linear-gradient(135deg,#faf5ff,#fdf2f8,#ede9fe);
+    color:var(--dark);
+    display:flex;
+    flex-direction:column;
+}
+a {text-decoration:none}
+.navbar {
+    padding:20px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--dark);
+    font-size:23px;
+    font-weight:800;
+}
+.logo-icon {
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:23px;
+}
+.logo span {color:var(--purple)}
+.home-link {
+    color:#5b21b6;
+    font-weight:650;
+    padding:10px 17px;
+    border-radius:12px;
+}
+.main {
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 20px 45px;
+}
+.login-layout {
+    width:100%;
+    max-width:1000px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    border-radius:28px;
+    overflow:hidden;
+    background:#ffffffc9;
+    border:1px solid white;
+    box-shadow:0 25px 80px #4c1d9518;
+}
+.welcome-panel {
+    padding:55px 42px;
+    color:white;
+    background:linear-gradient(145deg,#5b21b6,#9333ea 52%,#ec4899);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.welcome-badge {
+    display:inline-block;
+    padding:8px 13px;
+    border-radius:30px;
+    border:1px solid #ffffff60;
+    background:#ffffff18;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:25px;
+}
+.welcome-panel h1 {
+    font-size:clamp(30px,4vw,43px);
+    line-height:1.2;
+    margin-bottom:18px;
+}
+.welcome-panel h1 span {color:#fce7f3}
+.welcome-panel p {
+    color:#f3e8ff;
+    font-size:15px;
+    line-height:1.8;
+}
+.feature-list {
+    margin-top:30px;
+    display:grid;
+    gap:17px;
+}
+.feature {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    font-weight:600;
+}
+.feature-icon {
+    height:34px;
+    width:34px;
+    display:grid;
+    place-items:center;
+    background:#ffffff20;
+    border:1px solid #ffffff35;
+    border-radius:11px;
+}
+.form-panel {
+    padding:48px 42px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.form-heading {margin-bottom:28px}
+.small-label {
+    color:var(--purple);
+    font-size:12px;
+    letter-spacing:1.8px;
+    font-weight:800;
+    margin-bottom:9px;
+}
+.form-heading h2 {
+    font-size:31px;
+    margin-bottom:9px;
+}
+.form-heading p {
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.6;
+}
+.form-group {margin-bottom:19px}
+.form-group label {
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:9px;
+}
+.input-wrap {position:relative}
+.input-icon {
+    position:absolute;
+    left:15px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8b5cf6;
+}
+.form-group input {
+    width:100%;
+    height:51px;
+    border:1px solid #e5dff1;
+    border-radius:13px;
+    outline:none;
+    background:#ffffffc9;
+    padding:0 45px;
+    font-size:14px;
+}
+.form-group input:focus {
+    border-color:var(--purple);
+    box-shadow:0 0 0 4px #8b5cf61a;
+    background:white;
+}
+.toggle-password {
+    position:absolute;
+    right:13px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    color:var(--purple);
+    cursor:pointer;
+    font-weight:700;
+}
+.form-options {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin:0 0 23px;
+    font-size:12px;
+}
+.remember {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:#625b73;
+}
+.remember input {accent-color:var(--purple)}
+.text-link {
+    color:var(--purple);
+    font-weight:700;
+}
+.text-link:hover {
+    color:var(--pink);
+    text-decoration:underline;
+}
+.login-btn {
+    width:100%;
+    min-height:52px;
+    border:none;
+    border-radius:13px;
+    color:white;
+    background:linear-gradient(110deg,var(--purple),var(--pink));
+    font-size:15px;
+    font-weight:750;
+    cursor:pointer;
+    box-shadow:0 10px 23px #9333ea35;
+}
+.login-btn:disabled {opacity:.7;cursor:wait}
+.signup-text {
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+    margin-top:23px;
+}
+.signup-text a {
+    color:var(--purple);
+    font-weight:800;
+}
+.footer {
+    padding:18px 20px 23px;
+    text-align:center;
+    color:#817890;
+    font-size:12px;
+}
+.message {
+    margin-top:15px;
+    padding:12px;
+    border-radius:10px;
+    display:none;
+    font-size:13px;
+    line-height:1.5;
+}
+.message.error {
+    display:block;
+    background:#fee2e2;
+    color:#b91c1c;
+}
+.message.success {
+    display:block;
+    background:#dcfce7;
+    color:#15803d;
+}
+@media(max-width:760px) {
+    .login-layout {
+        max-width:470px;
+        grid-template-columns:1fr;
+    }
+    .welcome-panel {padding:30px 28px}
+    .welcome-panel h1 {font-size:29px}
+    .form-panel {padding:34px 25px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="logo" href="index.html">
+        <div class="logo-icon">N</div>
+        <div>Nexora <span>Campus</span></div>
+    </a>
+    <a class="home-link" href="index.html">← Home</a>
+</header>
+
+<main class="main">
+<section class="login-layout">
+
+    <div class="welcome-panel">
+        <div class="welcome-badge">✦ YOUR FUTURE STARTS HERE</div>
+
+        <h1>Welcome Back to <span>Nexora Campus</span></h1>
+
+        <p>
+            Sign in to explore your academic progress, track attendance,
+            view marks and discover placement opportunities — all in one place.
+        </p>
+
+        <div class="feature-list">
+            <div class="feature">
+                <span class="feature-icon">📊</span>
+                <span>Track your academic performance</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🎓</span>
+                <span>Manage your student profile</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🚀</span>
+                <span>Explore placement opportunities</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-heading">
+            <div class="small-label">STUDENT PORTAL</div>
+            <h2>Sign In</h2>
+            <p>Enter your account details to continue.</p>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrap">
+                    <span class="input-icon">✉</span>
+                    <input type="email" id="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password" required>
+                    <button type="button" class="toggle-password"
+                    id="togglePassword">Show</button>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="remember">
+                    <input type="checkbox" id="rememberMe">
+                    Remember me
+                </label>
+
+                <a href="forgot-password.html" class="text-link">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                Sign In to Your Account
+            </button>
+
+            <div id="message" class="message"></div>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="student-register.html">Sign Up</a>
+            </p>
+
+        </form>
+    </div>
+
+</section>
+</main>
+
+<footer class="footer">
+    © <span id="year"></span> Nexora Campus. All rights reserved.
+</footer>
+
+<script>
+"use strict";
+
+const API_BASE = "http://127.0.0.1:5000";
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+const message = document.getElementById("message");
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+document.getElementById("togglePassword").addEventListener("click", function() {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    this.textContent = isPassword ? "Hide" : "Show";
+});
+
+const rememberedEmail = localStorage.getItem("rememberedEmail");
+
+if (rememberedEmail) {
+    emailInput.value = rememberedEmail;
+    document.getElementById("rememberMe").checked = true;
+}
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    message.className = "message";
+    message.textContent = "";
+
+    if (!email || !password) {
+        message.textContent = "Please enter your email and password.";
+        message.className = "message error";
+        return;
+    }
+
+    loginBtn.disabled = true;
+    loginBtn.textContent = "Signing you in...";
+
+    try {
+        const response = await fetch(`${API_BASE}/login`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({email, password})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || data.error ||
+                "Invalid email or password.");
+        }
+
+        if (data.student) {
+            localStorage.setItem("student", JSON.stringify(data.student));
+            if (data.token) {
+                sessionStorage.setItem("studentToken", data.token);
+        }
+        }
+
+        if (document.getElementById("rememberMe").checked) {
+            localStorage.setItem("rememberedEmail", email);
+        } else {
+            localStorage.removeItem("rememberedEmail");
+        }
+
+        message.textContent = "Login successful! Opening dashboard...";
+        message.className = "message success";
+
+        setTimeout(function() {
+            window.location.href = "dashboard.html";
+        }, 900);
+
+    } catch (error) {
+        message.textContent = error.message ||
+            "Cannot connect to the server. Please try again.";
+        message.className = "message error";
+    } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Sign In to Your Account";
+    }
+});
+</script>
+
+</body>
+</html>

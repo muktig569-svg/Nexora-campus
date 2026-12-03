@@ -1,0 +1,1010 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics | Nexora Campus</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        :root {
+            --purple: #7952d6;
+            --dark-purple: #392c91;
+            --pink: #f36d91;
+            --lavender: #f2e8ff;
+            --text: #3f438d;
+            --muted: #64709e;
+            --white: #ffffff;
+        }
+
+        body {
+            min-height: 100vh;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at top left, #ffe8df 0%, transparent 42%),
+                radial-gradient(ellipse at top right, #f0e3ff 0%, transparent 43%),
+                linear-gradient(135deg, #fff9f6, #fff4f8 55%, #faf4ff);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.88);
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #f0e4f5;
+            box-shadow: 0 4px 20px rgba(111, 76, 150, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--purple);
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #50558d;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--purple);
+        }
+
+        .nav-links a.active {
+            font-weight: bold;
+            border-bottom: 2px solid var(--purple);
+            padding-bottom: 5px;
+        }
+
+        .nav-links .logout {
+            background: linear-gradient(135deg, #ff8b9d, #ed6593);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+            border: none;
+        }
+
+        .nav-links .logout:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .title {
+            text-align: center;
+            padding: 52px 20px;
+            background: linear-gradient(
+                110deg,
+                rgba(255, 225, 217, 0.75),
+                rgba(248, 231, 255, 0.85),
+                rgba(255, 225, 240, 0.75)
+            );
+            border-bottom: 1px solid rgba(235, 213, 245, 0.6);
+        }
+
+        .eyebrow {
+            color: #a16bda;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .title h1 {
+            color: var(--dark-purple);
+            font-size: clamp(28px, 4vw, 39px);
+            margin-bottom: 13px;
+        }
+
+        .title p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+            margin: 32px auto 45px;
+        }
+
+        .student-name {
+            text-align: center;
+            color: var(--dark-purple);
+            font-size: clamp(18px, 3vw, 25px);
+            padding: 17px;
+            margin: 0 auto 28px;
+            max-width: 680px;
+            overflow-wrap: anywhere;
+            background: linear-gradient(110deg, #f7eaff, #fff0f6);
+            border: 1px solid #f0e1fb;
+            border-radius: 15px;
+            box-shadow: 0 5px 16px rgba(119, 78, 167, 0.07);
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            min-width: 0;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 28px 24px;
+            border-radius: 17px;
+            border: 1px solid #f3e3f1;
+            box-shadow: 0 6px 20px rgba(103, 72, 141, 0.07);
+            text-align: center;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .summary-card:first-child {
+            border-color: #f8dddd;
+            background: linear-gradient(145deg, #ffffff, #fffafa);
+        }
+
+        .summary-card:last-child {
+            border-color: #e9dcfb;
+            background: linear-gradient(145deg, #ffffff, #fcf9ff);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(103, 72, 141, 0.12);
+        }
+
+        .summary-card h3 {
+            color: #62699c;
+            font-size: 16px;
+            margin-bottom: 13px;
+        }
+
+        .value {
+            font-size: clamp(30px, 4vw, 39px);
+            font-weight: bold;
+            color: var(--dark-purple);
+        }
+
+        .card-note {
+            margin-top: 9px;
+            color: #8b8eae;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            background: rgba(255, 255, 255, 0.94);
+            padding: 25px;
+            border-radius: 17px;
+            border: 1px solid #f1e5f4;
+            box-shadow: 0 6px 20px rgba(103, 72, 141, 0.07);
+        }
+
+        .chart-card h2 {
+            color: var(--dark-purple);
+            font-size: 19px;
+            margin-bottom: 23px;
+            text-align: center;
+        }
+
+        .chart-box {
+            height: 310px;
+            position: relative;
+            width: 100%;
+        }
+
+        .performance {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 27px;
+            margin-top: 25px;
+            border-radius: 17px;
+            border: 1px solid #eee1fa;
+            box-shadow: 0 6px 20px rgba(103, 72, 141, 0.07);
+        }
+
+        .performance h2 {
+            color: var(--dark-purple);
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .performance p {
+            color: #626b9c;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .status-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            margin-top: 13px;
+            color: #8985b0;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .status-dot {
+            flex-shrink: 0;
+            margin-top: 5px;
+            height: 9px;
+            width: 9px;
+            border-radius: 50%;
+            background: #b58bea;
+        }
+
+        .back-wrap {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back {
+            display: inline-block;
+            background: linear-gradient(135deg, #9361dc, #7850cc);
+            color: white;
+            padding: 13px 26px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(121, 82, 214, 0.2);
+            transition: 0.25s;
+        }
+
+        .back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 9px 22px rgba(121, 82, 214, 0.3);
+        }
+
+        footer {
+            background: linear-gradient(
+                110deg,
+                #ffebe3,
+                #faf0ff,
+                #f6e6ff
+            );
+            border-top: 1px solid #f1e1f5;
+            color: #6f65a8;
+            text-align: center;
+            padding: 27px 15px;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--purple);
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 248, 252, 0.82);
+            backdrop-filter: blur(8px);
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f0dff9;
+            border-top-color: #f17eaa;
+            border-right-color: #a47be2;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .loading-text {
+            color: var(--dark-purple);
+            font-weight: bold;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1200;
+            max-width: min(360px, calc(100vw - 40px));
+            padding: 14px 19px;
+            border: 1px solid #f1d8f4;
+            border-radius: 12px;
+            color: #493584;
+            background: linear-gradient(135deg, #fff0f5, #f1e8ff);
+            box-shadow: 0 10px 28px rgba(103, 72, 141, 0.16);
+            opacity: 0;
+            transform: translateY(-12px);
+            pointer-events: none;
+            transition: 0.3s;
+            line-height: 1.5;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom logout popup */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(72, 48, 91, 0.22);
+            backdrop-filter: blur(7px);
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 390px;
+            text-align: center;
+            padding: 30px 25px;
+            background: linear-gradient(145deg, #ffffff, #fff3f8);
+            border: 1px solid #efdafa;
+            border-radius: 20px;
+            box-shadow: 0 18px 50px rgba(103, 72, 141, 0.18);
+            animation: popIn 0.25s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-icon {
+            font-size: 42px;
+            margin-bottom: 13px;
+        }
+
+        .modal-box h2 {
+            color: var(--dark-purple);
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: #73749d;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .modal-actions button {
+            border: none;
+            padding: 11px 19px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .cancel-btn {
+            background: #f2eaf9;
+            color: #65558c;
+        }
+
+        .confirm-btn {
+            color: white;
+            background: linear-gradient(135deg, #f17c9f, #9561dc);
+        }
+
+        @media (max-width: 850px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-box {
+                height: 290px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card,
+            .performance {
+                padding: 18px;
+            }
+
+            .chart-box {
+                height: 260px;
+            }
+
+            .title {
+                padding: 38px 16px;
+            }
+
+            .student-name {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading screen -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading your analytics...</div>
+    </div>
+
+    <!-- Toast message -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Logout confirmation popup -->
+    <div class="modal" id="logoutModal" role="dialog"
+         aria-modal="true" aria-labelledby="logoutTitle">
+        <div class="modal-box">
+            <div class="modal-icon">👋</div>
+            <h2 id="logoutTitle">Leaving so soon?</h2>
+            <p>Are you sure you want to log out of Nexora Campus?</p>
+
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeLogoutModal()">
+                    Stay Here
+                </button>
+                <button class="confirm-btn" onclick="confirmLogout()">
+                    Yes, Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">🎓 Nexora Campus</div>
+
+        <div class="nav-links">
+            <a href="dashboard.html">Home</a>
+            <a href="marks.html">Marks</a>
+            <a href="attandance.html">Attendance</a>
+            <a href="analytics.html" class="active">Analytics</a>
+            <a href="placement.html">Placement</a>
+            <a href="report.html">Report</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="logout" onclick="openLogoutModal(event)">Logout</a>
+        </div>
+    </nav>
+
+    <section class="title">
+        <div class="eyebrow">Your Academic Journey</div>
+        <h1>📊 Student Analytics</h1>
+        <p>Academic Performance &amp; Attendance Analysis</p>
+    </section>
+
+    <main class="container">
+
+        <h2 class="student-name" id="studentName">
+            Loading student profile...
+        </h2>
+
+        <!-- Summary cards -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <h3>📚 Overall Marks</h3>
+                <div class="value" id="overallMarks">--</div>
+                <div class="card-note">Average of available subject marks</div>
+            </div>
+
+            <div class="summary-card">
+                <h3>📅 Overall Attendance</h3>
+                <div class="value" id="overallAttendance">--</div>
+                <div class="card-note">Average of recorded subject attendance</div>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts">
+
+            <div class="chart-card">
+                <h2>📈 Marks Analysis</h2>
+                <div class="chart-box">
+                    <canvas id="marksChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h2>📊 Attendance Analysis</h2>
+                <div class="chart-box">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Performance summary -->
+        <section class="performance">
+            <h2>📋 Performance Summary</h2>
+            <p id="summaryText">Preparing your performance summary...</p>
+
+            <div class="status-line">
+                <span class="status-dot"></span>
+                <span id="dataStatus">Fetching your academic records.</span>
+            </div>
+        </section>
+
+        <div class="back-wrap">
+            <a href="dashboard.html" class="back">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>Nexora Campus</strong><br>
+        Smart Student Performance &amp; Placement Management System<br>
+        B.Sc. Computer Science Final Year Project<br>
+        © 2026 Nexora Campus. All Rights Reserved.
+    </footer>
+
+    <script>
+        let marksChartInstance = null;
+        let attendanceChartInstance = null;
+        let toastTimer = null;
+
+        const student = JSON.parse(localStorage.getItem("student") || "null");
+
+        function hideLoading() {
+            document.getElementById("loadingOverlay").classList.add("hidden");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(function () {
+                toast.classList.remove("show");
+            }, 3500);
+        }
+
+        function openLogoutModal(event) {
+            if (event) {
+                event.preventDefault();
+            }
+
+            document.getElementById("logoutModal").classList.add("show");
+            document.body.classList.add("modal-open");
+        }
+
+        function closeLogoutModal() {
+            document.getElementById("logoutModal").classList.remove("show");
+            document.body.classList.remove("modal-open");
+        }
+
+        function confirmLogout() {
+            localStorage.removeItem("student");
+            localStorage.removeItem("rememberedEmail");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("logoutModal").addEventListener("click", function (event) {
+            if (event.target === this) {
+                closeLogoutModal();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeLogoutModal();
+            }
+        });
+
+        function getArray(responseData, possibleKeys) {
+            if (Array.isArray(responseData)) {
+                return responseData;
+            }
+
+            if (responseData && typeof responseData === "object") {
+                for (const key of possibleKeys) {
+                    if (Array.isArray(responseData[key])) {
+                        return responseData[key];
+                    }
+                }
+            }
+
+            return [];
+        }
+
+        function getNumber(value) {
+            const number = Number(value);
+            return Number.isFinite(number) ? number : 0;
+        }
+
+        function getAverage(data, field, alternateField) {
+            const values = data
+                .map(function (item) {
+                    return Number(item[field] ?? item[alternateField]);
+                })
+                .filter(function (value) {
+                    return Number.isFinite(value);
+                });
+
+            if (values.length === 0) {
+                return null;
+            }
+
+            return values.reduce(function (sum, value) {
+                return sum + value;
+            }, 0) / values.length;
+        }
+
+        function displayPercentage(value) {
+            return value === null ? "--" : value.toFixed(1) + "%";
+        }
+
+        async function fetchRecords(url, possibleKeys) {
+    const token = sessionStorage.getItem("studentToken");
+
+    if (!token) {
+        throw new Error("Login session expired. Please log in again.");
+    }
+
+    const response = await fetch(url, {
+        method: "GET",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Could not load data. Status: " + response.status);
+    }
+
+    const result = await response.json();
+    return getArray(result, possibleKeys);
+}
+        async function loadAnalytics(studentId) {
+            try {
+                const results = await Promise.all([
+                    fetchRecords(
+                        "http://127.0.0.1:5000/marks/" + encodeURIComponent(studentId),
+                        ["marks", "data", "results"]
+                    ),
+                    fetchRecords(
+                        "http://127.0.0.1:5000/attendance/" + encodeURIComponent(studentId),
+                        ["attendance", "data", "results"]
+                    )
+                ]);
+
+                const marks = results[0];
+                const attendance = results[1];
+
+                createMarksChart(marks);
+                createAttendanceChart(attendance);
+                createSummary(marks, attendance);
+
+                document.getElementById("dataStatus").textContent =
+                    "Analytics are based on the marks and attendance records returned by your backend.";
+
+                if (marks.length === 0 && attendance.length === 0) {
+                    showToast("No marks or attendance records were found.");
+                }
+
+            } catch (error) {
+                console.error("Analytics loading error:", error);
+
+                document.getElementById("summaryText").textContent =
+                    "We could not load your analytics. Please check that the backend server is running and your records are available.";
+
+                document.getElementById("dataStatus").textContent =
+                    "Unable to retrieve analytics from the backend.";
+
+                document.getElementById("overallMarks").textContent = "--";
+                document.getElementById("overallAttendance").textContent = "--";
+
+                showToast("Could not load analytics. Please check your backend server.");
+
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function createMarksChart(data) {
+            const subjects = data.map(function (item, index) {
+                return item.subject || item.subject_name || ("Subject " + (index + 1));
+            });
+
+            const values = data.map(function (item) {
+                return getNumber(item.marks ?? item.mark);
+            });
+
+            if (marksChartInstance) {
+                marksChartInstance.destroy();
+            }
+
+            marksChartInstance = new Chart(document.getElementById("marksChart"), {
+                type: "line",
+
+                data: {
+                    labels: subjects,
+                    datasets: [{
+                        label: "Marks",
+                        data: values,
+                        borderColor: "#8560f5",
+                        backgroundColor: "rgba(133, 96, 245, 0.12)",
+                        pointBackgroundColor: "#8560f5",
+                        pointBorderColor: "#ffffff",
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        borderWidth: 3,
+                        tension: 0.35,
+                        fill: true
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "#51558d"
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: "#62699c"
+                            },
+                            grid: {
+                                color: "rgba(121, 82, 214, 0.08)"
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: "#62699c"
+                            },
+                            grid: {
+                                color: "rgba(121, 82, 214, 0.12)"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createAttendanceChart(data) {
+            const subjects = data.map(function (item, index) {
+                return item.subject || item.subject_name || ("Subject " + (index + 1));
+            });
+
+            const values = data.map(function (item) {
+                return getNumber(item.attendance ?? item.percentage);
+            });
+
+            if (attendanceChartInstance) {
+                attendanceChartInstance.destroy();
+            }
+
+            attendanceChartInstance = new Chart(document.getElementById("attendanceChart"), {
+                type: "bar",
+
+                data: {
+                    labels: subjects,
+                    datasets: [{
+                        label: "Attendance %",
+                        data: values,
+                        backgroundColor: values.map(function (value) {
+                            return value >= 75
+                                ? "rgba(190, 130, 232, 0.85)"
+                                : "rgba(245, 126, 166, 0.85)";
+                        }),
+                        borderColor: values.map(function (value) {
+                            return value >= 75 ? "#b982e8" : "#f17ea6";
+                        }),
+                        borderWidth: 1,
+                        borderRadius: 7,
+                        maxBarThickness: 48
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: "#51558d"
+                            }
+                        }
+                    },
+
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: "#62699c"
+                            },
+                            grid: {
+                                display: false
+                            }
+                        },
+
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: "#62699c"
+                            },
+                            grid: {
+                                color: "rgba(121, 82, 214, 0.12)"
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createSummary(marks, attendance) {
+            const averageMarks = getAverage(marks, "marks", "mark");
+            const averageAttendance = getAverage(attendance, "attendance", "percentage");
+
+            document.getElementById("overallMarks").textContent =
+                displayPercentage(averageMarks);
+
+            document.getElementById("overallAttendance").textContent =
+                displayPercentage(averageAttendance);
+
+            const messages = [];
+
+            if (averageMarks === null) {
+                messages.push("No subject marks are currently available.");
+            } else if (averageMarks >= 80) {
+                messages.push("Your academic performance is excellent. Keep up the good work.");
+            } else if (averageMarks >= 60) {
+                messages.push("Your academic performance is good. Regular revision can help you improve further.");
+            } else {
+                messages.push("Try to give more time to your subjects and practise regularly to improve your marks.");
+            }
+
+            if (averageAttendance === null) {
+                messages.push("No attendance records are currently available.");
+            } else if (averageAttendance >= 75) {
+                messages.push("Your average attendance meets the 75% benchmark.");
+            } else {
+                messages.push("Your average attendance is below 75%. Try to attend classes regularly.");
+            }
+
+            document.getElementById("summaryText").textContent =
+                messages.join(" ") +
+                " Records analysed: " + marks.length + " marks entries and " +
+                attendance.length + " attendance entries.";
+        }
+
+        function initialiseAnalytics() {
+            if (!student) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            const studentName = student.name || "Student";
+            const rollNumber = student.roll_no || student.rollNo || student.id || "N/A";
+
+            document.getElementById("studentName").textContent =
+                studentName + " — Roll No: " + rollNumber;
+
+            if (student.id === undefined || student.id === null) {
+                document.getElementById("summaryText").textContent =
+                    "Your student ID is missing from the saved login information. Please log in again.";
+
+                document.getElementById("dataStatus").textContent =
+                    "A valid student ID is required to retrieve your records.";
+
+                hideLoading();
+                showToast("Please log in again to load your analytics.");
+                return;
+            }
+
+            loadAnalytics(student.id);
+        }
+
+        initialiseAnalytics();
+    </script>
+
+</body>
+</html>

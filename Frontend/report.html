@@ -1,0 +1,879 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Report | Nexora Campus</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --purple: #8660c9;
+    --purple-dark: #583c91;
+    --lavender: #eee7ff;
+    --lavender-light: #f8f5ff;
+    --lilac: #d9c8fb;
+    --text: #35284d;
+    --muted: #817492;
+    --border: #e7def7;
+    --white: #ffffff;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f0ff, #fbf9ff, #eee7ff);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Navigation */
+nav {
+    background: rgba(255,255,255,0.97);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 18px rgba(104,72,160,0.09);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--purple-dark);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #655779;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--purple);
+}
+
+.nav-links .logout {
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 10px 15px;
+    border-radius: 9px;
+    border: 1px solid var(--lilac);
+}
+
+/* Heading */
+.title {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(135deg, #e4d7ff, #f5efff, #e9ddff);
+    border-bottom: 1px solid var(--border);
+}
+
+.tag {
+    display: inline-block;
+    background: white;
+    color: var(--purple-dark);
+    border: 1px solid var(--lilac);
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+}
+
+.title h1 {
+    color: var(--purple-dark);
+    font-size: clamp(26px, 4vw, 35px);
+    margin-bottom: 10px;
+}
+
+.title p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Content */
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 32px auto;
+}
+
+.card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 17px;
+    box-shadow: 0 6px 24px rgba(104,72,160,0.08);
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.card h2 {
+    color: var(--purple-dark);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.card h2 span {
+    display: inline-flex;
+    width: 37px;
+    height: 37px;
+    background: var(--lavender);
+    border-radius: 11px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+/* Student information */
+.info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.info div {
+    background: var(--lavender-light);
+    padding: 17px;
+    border-radius: 11px;
+    border: 1px solid #eee7fb;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.info span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.info strong {
+    color: var(--purple-dark);
+    font-size: 15px;
+}
+
+/* Tables */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 300px;
+}
+
+th {
+    background: var(--purple);
+    color: white;
+    padding: 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #eee8f7;
+    font-size: 14px;
+}
+
+tbody tr:nth-child(even) {
+    background: #faf8ff;
+}
+
+tbody tr:hover {
+    background: #f0eaff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 22px;
+}
+
+/* Overall performance */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.summary-box {
+    text-align: center;
+    background: linear-gradient(135deg, #f0eaff, #faf8ff);
+    padding: 29px 15px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+}
+
+.summary-box h3 {
+    color: #756786;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.value {
+    color: var(--purple-dark);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: bold;
+}
+
+.summary-box p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 5px 0 30px;
+}
+
+.back, .print-btn {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.back:hover, .print-btn:hover {
+    background: var(--purple-dark);
+    transform: translateY(-1px);
+}
+
+.print-btn {
+    background: white;
+    color: var(--purple-dark);
+    border: 1px solid var(--lilac);
+}
+
+/* Footer */
+footer {
+    background: #e9e0fa;
+    color: #5c487b;
+    text-align: center;
+    padding: 23px 15px;
+    line-height: 1.9;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 3000;
+    background: white;
+    color: var(--purple-dark);
+    border-left: 5px solid var(--purple);
+    border-radius: 10px;
+    padding: 15px 20px;
+    max-width: calc(100% - 40px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Loading */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    background: rgba(248,245,255,0.96);
+    transition: opacity 0.3s;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 45px;
+    height: 45px;
+    border: 4px solid #e0d3f8;
+    border-top-color: var(--purple);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.loading-overlay p {
+    color: var(--purple-dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Logout popup */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 4000;
+    background: rgba(48,32,72,0.38);
+    backdrop-filter: blur(5px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 30px 25px;
+    width: 100%;
+    max-width: 370px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(70,45,110,0.2);
+    animation: popIn 0.25s ease;
+}
+
+.modal-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--lavender);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    font-size: 28px;
+}
+
+.modal h2 {
+    color: var(--purple-dark);
+    margin-bottom: 10px;
+}
+
+.modal p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #f0ebf8;
+    color: #5d4a76;
+}
+
+.confirm-btn {
+    background: var(--purple);
+    color: white;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Print */
+@media print {
+    nav, footer, .actions, .toast,
+    .loading-overlay, .modal-overlay {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 15px auto;
+    }
+
+    .card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .title {
+        background: white;
+        padding: 20px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .info, .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions a, .actions button {
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Preparing your performance report...</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav>
+    <div class="logo">💜 Nexora Campus</div>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="marks.html">Marks</a>
+        <a href="attandance.html">Attendance</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="placement.html">Placement</a>
+        <a href="report.html" class="active">Report</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="logout" onclick="showLogout(event)">Logout</a>
+    </div>
+</nav>
+
+<section class="title">
+    <div class="tag">STUDENT ACADEMIC RECORD</div>
+    <h1>📄 My Performance Report</h1>
+    <p>Your academic progress and attendance in one place.</p>
+</section>
+
+<main class="container">
+
+    <section class="card">
+        <h2><span>👤</span> Student Information</h2>
+
+        <div class="info">
+            <div>
+                <span>Student Name</span>
+                <strong id="name">—</strong>
+            </div>
+
+            <div>
+                <span>Roll Number / Student ID</span>
+                <strong id="roll">—</strong>
+            </div>
+
+            <div>
+                <span>Email Address</span>
+                <strong id="email">—</strong>
+            </div>
+
+            <div>
+                <span>Course</span>
+                <strong id="course">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2><span>📚</span> Marks Report</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTable">
+                    <tr><td colspan="2" class="empty">Loading marks...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2><span>📅</span> Attendance Report</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable">
+                    <tr><td colspan="2" class="empty">Loading attendance...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2><span>📊</span> Overall Performance</h2>
+
+        <div class="summary">
+            <div class="summary-box">
+                <h3>Overall Marks</h3>
+                <div class="value" id="marks">0%</div>
+                <p>As recorded in your student profile</p>
+            </div>
+
+            <div class="summary-box">
+                <h3>Overall Attendance</h3>
+                <div class="value" id="attendance">0%</div>
+                <p>As recorded in your student profile</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="actions">
+        <a href="dashboard.html" class="back">← Back to Dashboard</a>
+        <button class="print-btn" onclick="printReport()">🖨️ Print Report</button>
+    </div>
+
+</main>
+
+<footer>
+    <strong>Nexora Campus</strong><br>
+    Student Performance &amp; Placement Management System<br>
+    B.Sc. Computer Science Project
+</footer>
+
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+        <div class="modal-icon">💜</div>
+        <h2 id="logoutTitle">Logout Confirmation</h2>
+        <p>Are you sure you want to log out of your Nexora Campus account?</p>
+
+        <div class="modal-buttons">
+            <button class="cancel-btn" onclick="hideLogout()">Cancel</button>
+            <button class="confirm-btn" onclick="logout()">Yes, Logout</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const API_BASE = "http://127.0.0.1:5000";
+let toastTimer;
+
+function showToast(message, duration = 3000) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, duration);
+}
+
+function hideLoading() {
+    document.getElementById("loadingOverlay").classList.add("hidden");
+}
+
+function showLogout(event) {
+    if (event) event.preventDefault();
+    document.getElementById("logoutModal").classList.add("show");
+}
+
+function hideLogout() {
+    document.getElementById("logoutModal").classList.remove("show");
+}
+
+function logout() {
+    localStorage.removeItem("student");
+    localStorage.removeItem("rememberedEmail");
+    window.location.href = "login.html";
+}
+
+function printReport() {
+    window.print();
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+    element.textContent =
+        value !== undefined && value !== null && value !== ""
+        ? value
+        : "—";
+}
+
+function addTableMessage(table, message) {
+    table.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 2;
+    cell.className = "empty";
+    cell.textContent = message;
+
+    row.appendChild(cell);
+    table.appendChild(row);
+}
+
+function addTableRows(table, items, type) {
+    table.replaceChildren();
+
+    if (!Array.isArray(items) || items.length === 0) {
+        addTableMessage(
+            table,
+            type === "marks"
+                ? "No marks records found."
+                : "No attendance records found."
+        );
+        return;
+    }
+
+    items.forEach(item => {
+        const row = document.createElement("tr");
+        const subjectCell = document.createElement("td");
+        const valueCell = document.createElement("td");
+
+        subjectCell.textContent =
+            item.subject ?? item.subject_name ?? "—";
+
+        if (type === "marks") {
+            const mark = item.marks ?? item.mark;
+            valueCell.textContent =
+                mark !== undefined && mark !== null && mark !== ""
+                ? mark
+                : "—";
+        } else {
+            const attendance = item.attendance ?? item.percentage;
+            valueCell.textContent =
+                attendance !== undefined &&
+                attendance !== null &&
+                attendance !== ""
+                ? attendance + "%"
+                : "—";
+        }
+
+        row.appendChild(subjectCell);
+        row.appendChild(valueCell);
+        table.appendChild(row);
+    });
+}
+
+async function loadReport(id) {
+    const marksTable = document.getElementById("marksTable");
+    const attendanceTable = document.getElementById("attendanceTable");
+
+    try {
+        const token = sessionStorage.getItem("studentToken");
+
+if (!token) {
+    throw new Error("Login session expired. Please log in again.");
+}
+
+const response = await fetch(
+    `${API_BASE}/report/${encodeURIComponent(id)}`,
+    {
+        method: "GET",
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    }
+);
+
+        if (!response.ok) {
+            throw new Error("Report request failed");
+        }
+
+        const data = await response.json();
+
+        addTableRows(marksTable, data.marks, "marks");
+        addTableRows(attendanceTable, data.attendance, "attendance");
+
+    } catch (error) {
+        addTableMessage(
+            marksTable,
+            "Marks data could not be loaded. Please check that the backend is running."
+        );
+
+        addTableMessage(
+            attendanceTable,
+            "Attendance data could not be loaded. Please check that the backend is running."
+        );
+
+        showToast("Unable to load report data. Please try again.");
+    } finally {
+        hideLoading();
+    }
+}
+
+async function initReport() {
+    let student;
+
+    try {
+        student = JSON.parse(localStorage.getItem("student"));
+    } catch (error) {
+        student = null;
+    }
+
+    if (!student) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    setText("name", student.name);
+    setText("roll", student.roll_no ?? student.rollNo ?? student.id);
+    setText("email", student.email);
+    setText("course", student.course);
+
+    setText(
+        "marks",
+        student.marks !== undefined &&
+        student.marks !== null &&
+        student.marks !== ""
+            ? student.marks + "%"
+            : "—"
+    );
+
+    setText(
+        "attendance",
+        student.attendance !== undefined &&
+        student.attendance !== null &&
+        student.attendance !== ""
+            ? student.attendance + "%"
+            : "—"
+    );
+
+    if (student.id === undefined || student.id === null) {
+        addTableMessage(
+            document.getElementById("marksTable"),
+            "Student ID is missing. Please log in again."
+        );
+
+        addTableMessage(
+            document.getElementById("attendanceTable"),
+            "Student ID is missing. Please log in again."
+        );
+
+        hideLoading();
+        showToast("Student ID not found. Please log in again.");
+        return;
+    }
+
+    await loadReport(student.id);
+}
+
+document.getElementById("logoutModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        hideLogout();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        hideLogout();
+    }
+});
+
+initReport();
+</script>
+
+</body>
+</html>

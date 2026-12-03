@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Nexora Campus</title>
+
+<style>
+:root {
+    --purple: #7862c8;
+    --dark-purple: #5944a6;
+    --lilac: #eee8ff;
+    --background: #f7f4ff;
+    --text: #30284b;
+    --muted: #817995;
+    --border: #e8e0f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #faf8ff, #f0eaff);
+    color: var(--text);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo {
+    background: linear-gradient(135deg, #9c86ee, #6f58bf);
+    color: white;
+    border-radius: 13px;
+    padding: 12px;
+    font-size: 22px;
+}
+
+.brand h2 {
+    margin: 0;
+}
+
+.brand small {
+    color: var(--muted);
+}
+
+.navbar button {
+    border: 0;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: bold;
+    background: var(--lilac);
+    color: var(--dark-purple);
+}
+
+.navbar .logout-btn {
+    background: var(--purple);
+    color: white;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1350px;
+    margin: 30px auto;
+    padding: 0 20px 40px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.top h1 {
+    margin: 0 0 8px;
+}
+
+.top p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #9a83ec, #7057c2);
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-weight: bold;
+}
+
+/* DASHBOARD CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 26px 0;
+}
+
+.card, .panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 12px 35px rgba(90, 68, 150, 0.09);
+}
+
+.card h3 {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.value {
+    font-size: 31px;
+    font-weight: bold;
+    color: var(--dark-purple);
+    margin: 14px 0 5px;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* STUDENT TABLE */
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.panel-head h2 {
+    margin: 0 0 6px;
+}
+
+.panel-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.search {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-width: 260px;
+    max-width: 100%;
+    outline: none;
+}
+
+.search:focus, .field input:focus {
+    border-color: #a08be9;
+    box-shadow: 0 0 0 3px rgba(154, 131, 236, 0.13);
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 850px;
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #f0ebf8;
+    font-size: 13px;
+}
+
+th {
+    background: #f4efff;
+    color: #584591;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+tbody tr:hover {
+    background: #fcfaff;
+}
+
+.pill {
+    display: inline-block;
+    background: var(--lilac);
+    color: var(--dark-purple);
+    border-radius: 20px;
+    padding: 6px 9px;
+}
+
+.action-btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px;
+    margin: 2px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.view {
+    background: #eee8ff;
+    color: #674fb0;
+}
+
+.edit {
+    background: #fff1d9;
+    color: #93601b;
+}
+
+.delete {
+    background: #ffe9ee;
+    color: #b33b59;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+/* MODALS */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(39, 29, 67, 0.4);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 19px;
+    box-shadow: 0 25px 80px rgba(38, 25, 72, 0.2);
+}
+
+.modal-box h2 {
+    color: var(--dark-purple);
+    margin-top: 0;
+}
+
+.field {
+    margin: 12px 0;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.field input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.cancel-btn {
+    border: 0;
+    background: #f1edf8;
+    color: #5d5273;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-weight: bold;
+}
+/* TOAST */
+
+.toast {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 30;
+    background: white;
+    padding: 15px 18px;
+    border-radius: 11px;
+    box-shadow: 0 10px 30px #0002;
+    border-left: 5px solid var(--purple);
+    max-width: 350px;
+}
+
+.toast.show {
+    display: block;
+}
+
+.toast.error {
+    border-color: #c44d68;
+}
+
+/* LOADING */
+
+.loading {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(248, 245, 255, 0.8);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--dark-purple);
+    font-weight: bold;
+}
+
+.loading.show {
+    display: flex;
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #e5dcff;
+    border-top-color: var(--purple);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 14px 30px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
+
+@media(max-width: 550px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .search {
+        min-width: 100%;
+        width: 100%;
+    }
+
+    .panel-head {
+        align-items: stretch;
+    }
+
+    .navbar {
+        padding: 14px;
+    }
+
+    .brand h2 {
+        font-size: 18px;
+    }
+}
+
+/* CUSTOM STUDENT SUCCESS POPUP */
+
+.success-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(39, 29, 67, 0.5);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.success-modal.show {
+    display: flex;
+}
+
+.success-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 25px;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(38, 25, 72, 0.25);
+    text-align: center;
+    animation: successPop 0.22s ease-out;
+}
+
+.success-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee8ff;
+    color: #7057c2;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.success-box h2 {
+    margin: 0 0 10px;
+    color: #5944a6;
+}
+
+.success-box p {
+    margin: 0;
+    color: #817995;
+    line-height: 1.6;
+}
+
+.success-box button {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #9a83ec, #7057c2);
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: bold;
+}
+
+@keyframes successPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+            <h2>Nexora Campus</h2>
+            <small>Administrator Portal</small>
+        </div>
+    </div>
+
+    <div>
+        <button onclick="loadStudents()">↻ Refresh</button>
+        <button onclick="window.location.href='placement-admin.html'">
+        💼 Manage Placements
+    </button>
+        <button class="logout-btn" onclick="logout()">Logout ↗</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="top">
+        <div>
+            <h1>Welcome, Admin 👋</h1>
+            <p>Manage student records and review academic performance.</p>
+        </div>
+
+        <button class="primary-btn" onclick="openAdd()">
+            ＋ Add Student
+        </button>
+    </section>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>🎓 Total Students</h3>
+            <div class="value" id="total">—</div>
+            <div class="note">Records from the backend</div>
+        </div>
+
+        <div class="card">
+            <h3>📚 Average Marks</h3>
+            <div class="value" id="avgMarks">—</div>
+            <div class="note">Based on available marks</div>
+        </div>
+
+        <div class="card">
+            <h3>📊 Average Attendance</h3>
+            <div class="value" id="avgAttendance">—</div>
+            <div class="note">Based on available attendance</div>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-head">
+            <div>
+                <h2>Student Management</h2>
+                <p>Search, view, edit or delete student records.</p>
+            </div>
+
+            <input
+                id="search"
+                class="search"
+                placeholder="Search name, roll number or email..."
+                oninput="filterStudents()"
+            >
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Roll Number</th>
+                        <th>Course</th>
+                        <th>Marks</th>
+                        <th>Attendance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tbody">
+                    <tr>
+                        <td colspan="7" class="empty">Loading students...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="footer" class="footer">Loading records...</div>
+
+    </section>
+</main>
+<!-- ADD STUDENT POPUP -->
+
+<div class="modal" id="addModal">
+    <div class="modal-box">
+        <h2>＋ Add New Student</h2>
+
+        <form id="addForm">
+
+            <div class="field">
+                <label for="name">Student Name *</label>
+                <input id="name" required maxlength="100"
+                       placeholder="Enter full name">
+            </div>
+
+            <div class="field">
+                <label for="email">Email Address *</label>
+                <input id="email" type="email" required maxlength="150"
+                       placeholder="student@example.com">
+            </div>
+
+            <div class="field">
+                <label for="course">Course *</label>
+                <input id="course" value="B.Sc. Computer Science"
+                       required maxlength="120">
+            </div>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label for="marks">Overall Marks (0–100)</label>
+                    <input id="marks" type="number" min="0" max="100"
+                           step="any" placeholder="e.g. 85">
+                </div>
+
+                <div class="field">
+                    <label for="attendance">Attendance % (0–100)</label>
+                    <input id="attendance" type="number" min="0" max="100"
+                           step="any" placeholder="e.g. 90">
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">Password *</label>
+                <input id="password" type="password" required minlength="6"
+                       autocomplete="new-password"
+                       placeholder="At least 6 characters">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeAdd()">
+                    Cancel
+                </button>
+
+                <button id="saveBtn" class="primary-btn" type="submit">
+                    Save Student
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- CONFIRMATION POPUP -->
+
+<div class="modal" id="confirmModal">
+    <div class="modal-box">
+        <h2 id="confirmTitle">Confirm action</h2>
+        <p id="confirmMessage"></p>
+
+        <div class="modal-actions">
+            <button class="cancel-btn" onclick="closeConfirm()">Cancel</button>
+            <button id="confirmBtn" class="primary-btn" onclick="runConfirm()">
+                Confirm
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- CUSTOM STUDENT SUCCESS POPUP -->
+
+<div class="success-modal" id="successModal"
+     role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-box">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2 id="successTitle">Student Added Successfully!</h2>
+        <p id="successMessage">Student Data Saved Successfully!</p>
+        <button type="button" onclick="closeSuccess()">OK, Great!</button>
+    </div>
+</div>
+
+<!-- LOADING AND TOAST -->
+
+<div class="loading" id="loading">
+    <div class="spinner"></div>
+    <div id="loadingText">Please wait...</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+const API = "http://127.0.0.1:5000";
+const adminToken = sessionStorage.getItem("adminToken");
+
+if (!adminToken) {
+    window.location.replace("admin-login.html");
+}
+
+function adminHeaders(json = false) {
+    const headers = {
+        "Authorization": "Bearer " + adminToken
+    };
+
+    if (json) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    return headers;
+}
+let students = [];
+let toastTimer = null;
+let pendingAction = null;
+
+function toast(message, type = "") {
+    const element = document.getElementById("toast");
+
+    element.textContent = message;
+    element.className = "toast show " + type;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        element.className = "toast";
+    }, 3500);
+}
+
+function busy(show, message = "Please wait...") {
+    document.getElementById("loadingText").textContent = message;
+
+    document.getElementById("loading")
+        .classList.toggle("show", show);
+}
+
+async function parseResponse(response) {
+    const text = await response.text();
+
+    try {
+        return text ? JSON.parse(text) : {};
+    } catch {
+        throw new Error("Invalid response from backend.");
+    }
+}
+
+function studentId(student) {
+    return student.id ?? student.student_id ?? "";
+}
+
+function rollNumber(student) {
+    return student.roll_no ??
+           student.rollNo ??
+           student.roll_number ??
+           "";
+}
+
+function numericValue(student, keys) {
+    for (const key of keys) {
+        const value = student[key];
+
+        if (value !== undefined && value !== null && value !== "") {
+            const number = Number(value);
+
+            if (Number.isFinite(number)) {
+                return number;
+            }
+        }
+    }
+
+    return null;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function updateStats() {
+    document.getElementById("total").textContent = students.length;
+
+    const marks = students
+        .map(student => numericValue(student, ["marks", "mark"]))
+        .filter(value => value !== null);
+
+    const attendance = students
+        .map(student => numericValue(student, ["attendance", "percentage"]))
+        .filter(value => value !== null);
+
+    document.getElementById("avgMarks").textContent =
+        marks.length
+            ? (marks.reduce((sum, value) => sum + value, 0) / marks.length).toFixed(1) + "%"
+            : "N/A";
+
+    document.getElementById("avgAttendance").textContent =
+        attendance.length
+            ? (attendance.reduce((sum, value) => sum + value, 0) / attendance.length).toFixed(1) + "%"
+            : "N/A";
+}
+
+async function loadStudents() {
+    busy(true, "Loading student records...");
+
+    try {
+        const response = await fetch(API + "/students", {
+    headers: adminHeaders()
+});
+        const data = await parseResponse(response);
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not load students.");
+        }
+
+        if (Array.isArray(data)) {
+            students = data;
+        } else if (Array.isArray(data.students)) {
+            students = data.students;
+        } else {
+            throw new Error("Unexpected /students response. Check backend format.");
+        }
+
+        updateStats();
+        filterStudents();
+
+    } catch (error) {
+        document.getElementById("tbody").innerHTML =
+            '<tr><td colspan="7" class="empty">Could not load students. Check that Flask is running and /students returns student records.</td></tr>';
+
+        document.getElementById("footer").textContent =
+            "Unable to load records.";
+
+        toast(error.message || "Backend connection failed.", "error");
+
+    } finally {
+        busy(false);
+    }
+}
+function renderStudents(list) {
+    const tbody = document.getElementById("tbody");
+
+    tbody.replaceChildren();
+
+    if (!list.length) {
+        tbody.innerHTML =
+            '<tr><td colspan="7" class="empty">No matching students found.</td></tr>';
+        return;
+    }
+
+    list.forEach(student => {
+        const id = studentId(student);
+        const name = student.name ?? student.full_name ?? "Unnamed";
+        const email = student.email ?? "";
+        const roll = rollNumber(student);
+        const course = student.course ?? "—";
+        const marks = numericValue(student, ["marks", "mark"]);
+        const attendance = numericValue(student, ["attendance", "percentage"]);
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(id)}</td>
+
+            <td>
+                <b>${escapeHTML(name)}</b>
+                <div style="color:#817995;margin-top:4px">
+                    ${escapeHTML(email)}
+                </div>
+            </td>
+
+            <td>${escapeHTML(roll || "—")}</td>
+            <td>${escapeHTML(course)}</td>
+
+            <td>
+                <span class="pill">
+                    ${marks === null ? "N/A" : escapeHTML(marks) + "%"}
+                </span>
+            </td>
+
+            <td>
+                <span class="pill">
+                    ${attendance === null ? "N/A" : escapeHTML(attendance) + "%"}
+                </span>
+            </td>
+
+            <td>
+                <button class="action-btn view" data-action="view">View</button>
+                <button class="action-btn edit" data-action="edit">Edit</button>
+                <button class="action-btn delete" data-action="delete">Delete</button>
+            </td>
+        `;
+
+        row.querySelector('[data-action="view"]').onclick =
+            () => goToStudent(id, false);
+
+        row.querySelector('[data-action="edit"]').onclick =
+            () => goToStudent(id, true);
+
+        row.querySelector('[data-action="delete"]').onclick =
+            () => deleteStudent(id);
+
+        tbody.appendChild(row);
+    });
+}
+
+function filterStudents() {
+    const query = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    const filtered = students.filter(student => {
+        const fields = [
+            student.name,
+            student.full_name,
+            rollNumber(student),
+            student.email,
+            student.course,
+            studentId(student)
+        ];
+
+        return fields.some(value =>
+            String(value ?? "").toLowerCase().includes(query)
+        );
+    });
+
+    renderStudents(filtered);
+
+    document.getElementById("footer").textContent =
+        `Showing ${filtered.length} of ${students.length} student(s)`;
+}
+
+function goToStudent(id, edit) {
+    if (id === "" || id === null || id === undefined) {
+        toast("This student has no ID.", "error");
+        return;
+    }
+
+    let url = "admin-student.html?id=" + encodeURIComponent(id);
+
+    if (edit) {
+        url += "&edit=true";
+    }
+
+    window.location.href = url;
+}
+
+function openAdd() {
+    document.getElementById("addModal").classList.add("show");
+}
+
+function closeAdd() {
+    document.getElementById("addModal").classList.remove("show");
+}
+
+let successTimer = null;
+
+function showSuccess(title, message, duration = 5000) {
+    const modal = document.getElementById("successModal");
+
+    document.getElementById("successTitle").textContent = title;
+    document.getElementById("successMessage").textContent = message;
+
+    modal.classList.add("show");
+
+    clearTimeout(successTimer);
+
+    successTimer = setTimeout(() => {
+        modal.classList.remove("show");
+    }, duration);
+}
+
+function closeSuccess() {
+    clearTimeout(successTimer);
+    document.getElementById("successModal").classList.remove("show");
+}
+function showConfirmation(title, message, buttonText, action) {
+    document.getElementById("confirmTitle").textContent = title;
+    document.getElementById("confirmMessage").textContent = message;
+    document.getElementById("confirmBtn").textContent = buttonText;
+
+    pendingAction = action;
+
+    document.getElementById("confirmModal").classList.add("show");
+}
+
+function closeConfirm() {
+    document.getElementById("confirmModal").classList.remove("show");
+    pendingAction = null;
+}
+
+async function runConfirm() {
+    const action = pendingAction;
+
+    closeConfirm();
+
+    if (action) {
+        await action();
+    }
+}
+
+function logout() {
+    showConfirmation(
+        "Logout from Nexora?",
+        "Are you sure you want to leave the admin dashboard?",
+        "Logout",
+        () => {
+            sessionStorage.removeItem("adminToken");
+            window.location.href = "admin-login.html";
+        }
+    );
+}
+
+function deleteStudent(id) {
+    const student = students.find(
+        item => String(studentId(item)) === String(id)
+    );
+
+    if (!student) {
+        toast("Student record not found.", "error");
+        return;
+    }
+
+    showConfirmation(
+        "Delete Student?",
+        `Delete ${student.name || "this student"} permanently? This cannot be undone.`,
+        "Delete",
+        async () => {
+            busy(true, "Deleting student...");
+
+            try {
+                const response = await fetch(
+    API + "/student/" + encodeURIComponent(id),
+    {
+        method: "DELETE",
+        headers: adminHeaders()
+    }
+);
+                const data = await parseResponse(response);
+
+                if (!response.ok || data.success === false) {
+                    throw new Error(data.message || "Could not delete student.");
+                }
+
+                showSuccess(
+    "Student Deleted Successfully!",
+    data.message || "The student record has been removed.",
+    3000
+);
+
+                await loadStudents();
+
+            } catch (error) {
+                toast(error.message || "Delete failed.", "error");
+
+            } finally {
+                busy(false);
+            }
+        }
+    );
+}
+/* ADD STUDENT FORM */
+
+document.getElementById("addForm").addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const course = document.getElementById("course").value.trim();
+    const password = document.getElementById("password").value;
+
+    const marksInput = document.getElementById("marks").value;
+    const attendanceInput = document.getElementById("attendance").value;
+
+    const marks = marksInput === "" ? 0 : Number(marksInput);
+    const attendance = attendanceInput === "" ? 0 : Number(attendanceInput);
+
+    if (!name || !email || !course || !password) {
+        toast("Please fill all required fields.", "error");
+        return;
+    }
+
+    if (password.length < 6) {
+        toast("Password must be at least 6 characters.", "error");
+        return;
+    }
+
+    if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
+        toast("Marks must be between 0 and 100.", "error");
+        return;
+    }
+
+    if (!Number.isFinite(attendance) ||
+        attendance < 0 || attendance > 100) {
+        toast("Attendance must be between 0 and 100.", "error");
+        return;
+    }
+
+    const button = document.getElementById("saveBtn");
+
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    busy(true, "Adding student...");
+
+    try {
+        const response = await fetch(API + "/student", {
+    method: "POST",
+    headers: adminHeaders(true),
+    body: JSON.stringify({
+        name: name,
+        email: email,
+        course: course,
+        marks: marks,
+        attendance: attendance,
+        password: password
+    })
+});
+
+        const data = await parseResponse(response);
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Could not add student.");
+        }
+
+        closeAdd();
+
+        document.getElementById("addForm").reset();
+
+        document.getElementById("course").value =
+            "B.Sc. Computer Science";
+
+        await loadStudents();
+
+        showSuccess(
+    "Student Added Successfully!",
+    "Student data has been saved successfully.",
+    5000
+);
+
+    } catch (error) {
+        toast(error.message || "Add failed. Check the backend.", "error");
+
+    } finally {
+        busy(false);
+
+        button.disabled = false;
+        button.textContent = "Save Student";
+    }
+});
+
+/* CLOSE POPUPS */
+
+document.querySelectorAll(".modal").forEach(modal => {
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            modal.classList.remove("show");
+
+            if (modal.id === "confirmModal") {
+                pendingAction = null;
+            }
+        }
+    });
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeAdd();
+        closeConfirm();
+        closeSuccess();
+    }
+});
+
+/* LOAD DATA WHEN PAGE OPENS */
+
+loadStudents();
+
+</script>
+
+</body>
+</html>

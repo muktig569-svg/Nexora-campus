@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Attendance | Nexora Campus</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --purple: #7552d9;
+    --pink: #ec4899;
+    --dark: #241344;
+    --muted: #817794;
+    --border: #eee7fa;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #faf7ff; color: var(--dark); min-height: 100vh; }
+
+nav {
+    background: rgba(255,255,255,.97);
+    padding: 16px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 18px; flex-wrap: wrap;
+    box-shadow: 0 4px 25px rgba(87,52,150,.08);
+    position: sticky; top: 0; z-index: 10;
+}
+.logo {
+    font-size: 21px; font-weight: 800;
+    background: linear-gradient(90deg,var(--purple),var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.nav-links { display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
+.nav-links a {
+    color: #655879; text-decoration: none;
+    font-size: 13px; font-weight: 600; transition: .2s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--pink); }
+.nav-links .logout {
+    background: linear-gradient(110deg,var(--purple),var(--pink));
+    color: white; padding: 10px 16px; border-radius: 10px;
+}
+.page-title {
+    text-align: center; padding: 48px 20px 55px;
+    background: linear-gradient(120deg,#eee7ff,#ffe8f3,#f5edff);
+}
+.eyebrow {
+    display: inline-block; background: white; color: var(--purple);
+    padding: 8px 15px; border-radius: 30px;
+    font-size: 12px; font-weight: bold; margin-bottom: 14px;
+}
+.page-title h1 { font-size: clamp(27px,4vw,39px); margin-bottom: 10px; }
+.page-title p { color: var(--muted); font-size: 14px; }
+
+.container { width: 90%; max-width: 1120px; margin: 30px auto; }
+.card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 20px; padding: 25px; margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(88,55,150,.07);
+}
+.card h2 { font-size: 19px; margin-bottom: 20px; }
+
+.student-info {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap;
+}
+.student-info h2 { margin-bottom: 8px; }
+.student-info p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.student-info strong { color: var(--purple); }
+.avatar {
+    width: 62px; height: 62px; border-radius: 19px;
+    background: linear-gradient(135deg,#d9ccff,#ffd5e9);
+    display: grid; place-items: center; font-size: 28px;
+}
+.summary-grid {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px; margin-bottom: 24px;
+}
+.summary-card {
+    background: white; padding: 23px; border: 1px solid var(--border);
+    border-radius: 18px; box-shadow: 0 8px 25px rgba(88,55,150,.06);
+}
+.summary-card .symbol { font-size: 23px; margin-bottom: 13px; }
+.summary-card p { color: var(--muted); font-size: 13px; margin-bottom: 9px; }
+.summary-card h3 { font-size: 28px; color: var(--purple); overflow-wrap: anywhere; }
+
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 340px; }
+th {
+    background: linear-gradient(100deg,#7552d9,#a15ce0);
+    color: white; padding: 15px; text-align: left; font-size: 13px;
+}
+th:first-child { border-radius: 10px 0 0 0; }
+th:last-child { border-radius: 0 10px 0 0; }
+td { padding: 15px; border-bottom: 1px solid #f0eafa; font-size: 14px; }
+tbody tr:hover { background: #fcf8ff; }
+.attendance-value { font-weight: 800; color: #16834a; }
+.progress-track {
+    width: 100%; min-width: 75px; height: 8px;
+    background: #f0eafa; border-radius: 20px; overflow: hidden;
+}
+.progress-fill {
+    height: 100%; border-radius: 20px;
+    background: linear-gradient(90deg,#9b5de5,#ec4899);
+}
+.status {
+    display: inline-block; padding: 6px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: bold;
+}
+.status.good { background: #e9f9f0; color: #16834a; }
+.status.warning { background: #fff4db; color: #a16207; }
+.status.low { background: #ffe7e7; color: #c62828; }
+
+.chart-container { position: relative; height: 340px; }
+.back {
+    display: inline-block; padding: 12px 20px; border-radius: 11px;
+    text-decoration: none; color: white; font-size: 14px; font-weight: bold;
+    background: linear-gradient(110deg,var(--purple),var(--pink));
+    margin: 0 0 30px; box-shadow: 0 6px 15px rgba(117,82,217,.2);
+}
+footer {
+    text-align: center; padding: 25px 15px;
+    background: #241344; color: #e7dcff; font-size: 12px; line-height: 1.9;
+}
+footer strong { color: #f9a8d4; }
+
+/* Loading screen */
+#loadingOverlay {
+    position: fixed; inset: 0; z-index: 1000;
+    background: rgba(28,15,48,.45); backdrop-filter: blur(6px);
+    display: flex; justify-content: center; align-items: center;
+}
+.loader-box {
+    background: white; padding: 30px 40px; border-radius: 20px;
+    text-align: center; box-shadow: 0 20px 60px #24134435;
+}
+.spinner {
+    width: 43px; height: 43px; margin: 0 auto 15px;
+    border: 4px solid #eee4ff; border-top-color: var(--pink);
+    border-radius: 50%; animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-box p { color: var(--muted); font-size: 14px; }
+
+/* Toast notifications */
+#toast {
+    position: fixed; top: 22px; right: 22px; z-index: 1200;
+    max-width: min(360px,calc(100% - 32px));
+    padding: 15px 20px; border-radius: 13px;
+    background: white; color: var(--dark);
+    box-shadow: 0 12px 35px #24134425;
+    border-left: 5px solid var(--purple);
+    opacity: 0; transform: translateX(120%);
+    transition: .35s; pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateX(0); }
+#toast.error { border-left-color: #ef4444; }
+#toast.success { border-left-color: #22c55e; }
+
+/* Custom logout popup */
+#popupOverlay {
+    display: none; position: fixed; inset: 0; z-index: 1100;
+    background: rgba(28,15,48,.55); backdrop-filter: blur(7px);
+    justify-content: center; align-items: center; padding: 20px;
+}
+#popupOverlay.show { display: flex; }
+.popup {
+    width: 100%; max-width: 390px; padding: 30px;
+    border-radius: 23px; text-align: center; background: white;
+    box-shadow: 0 25px 80px #16082d50; animation: popIn .25s ease;
+}
+@keyframes popIn {
+    from { opacity: 0; transform: scale(.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.popup-icon {
+    width: 66px; height: 66px; border-radius: 50%;
+    margin: 0 auto 16px; display: grid; place-items: center;
+    font-size: 30px; background: #ffe4ef;
+}
+.popup h2 { margin-bottom: 10px; }
+.popup p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 22px; }
+.popup-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.popup button {
+    border: 0; border-radius: 10px; padding: 11px 20px;
+    cursor: pointer; font-weight: bold; font-size: 13px;
+}
+.btn-primary { background: linear-gradient(110deg,var(--purple),var(--pink)); color: white; }
+.btn-secondary { background: #f0eafa; color: var(--dark); }
+
+@media(max-width:800px) {
+    nav { justify-content: center; }
+    .nav-links { justify-content: center; gap: 13px; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .chart-container { height: 280px; }
+    .card { padding: 18px; }
+}
+@media(max-width:430px) {
+    .nav-links a { font-size: 12px; }
+    .student-info { align-items: flex-start; }
+    .page-title { padding: 35px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingOverlay">
+    <div class="loader-box">
+        <div class="spinner"></div>
+        <strong>Loading your attendance...</strong>
+        <p style="margin-top:8px">Please wait a moment</p>
+    </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div id="popupOverlay" role="dialog" aria-modal="true">
+    <div class="popup">
+        <div class="popup-icon" id="popupIcon">👋</div>
+        <h2 id="popupTitle">Are you sure?</h2>
+        <p id="popupMessage">Please confirm your action.</p>
+        <div class="popup-actions" id="popupActions"></div>
+    </div>
+</div>
+
+<nav>
+    <div class="logo">🎓 Nexora Campus</div>
+    <div class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="marks.html">Marks</a>
+        <a href="attandance.html" class="active">Attendance</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="placement.html">Placement</a>
+        <a href="report.html">Report</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="logout" onclick="confirmLogout(event)">Logout</a>
+    </div>
+</nav>
+
+<section class="page-title">
+    <div class="eyebrow">YOUR LEARNING JOURNEY</div>
+    <h1>📅 My Attendance</h1>
+    <p>Stay up to date with your subject-wise attendance record.</p>
+</section>
+
+<main class="container">
+
+    <section class="card student-info">
+        <div>
+            <h2 id="studentName">Student Dashboard</h2>
+            <p>Roll No: <strong id="rollNo">—</strong></p>
+            <p>Course: <strong id="courseName">—</strong></p>
+        </div>
+        <div class="avatar">🎓</div>
+    </section>
+
+    <section class="summary-grid">
+        <div class="summary-card">
+            <div class="symbol">📚</div>
+            <p>Subjects Recorded</p>
+            <h3 id="subjectCount">—</h3>
+        </div>
+        <div class="summary-card">
+            <div class="symbol">✅</div>
+            <p>Average Attendance</p>
+            <h3 id="averageAttendance">—</h3>
+        </div>
+        <div class="summary-card">
+            <div class="symbol">🎯</div>
+            <p>Subjects at 75% or More</p>
+            <h3 id="eligibleSubjects">—</h3>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>📋 Subject-wise Attendance</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Subject</th>
+                        <th>Attendance</th>
+                        <th>Progress</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="attendanceTable">
+                    <tr><td colspan="5">Loading attendance...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>📊 Attendance Graph</h2>
+        <div class="chart-container">
+            <canvas id="attendanceChart"></canvas>
+        </div>
+    </section>
+
+    <a href="dashboard.html" class="back">← Back to Dashboard</a>
+</main>
+
+<footer>
+    <strong>Nexora Campus</strong><br>
+    Student Performance &amp; Placement Management System<br>
+    Empowering students to track progress and plan their future.
+</footer>
+
+<script>
+const API_BASE = "http://127.0.0.1:5000";
+let attendanceChart = null;
+let toastTimer = null;
+
+function showToast(message, type = "info") {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.className = type;
+    requestAnimationFrame(() => toast.classList.add("show"));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+}
+
+function hideLoading() {
+    document.getElementById("loadingOverlay").style.display = "none";
+}
+
+function showPopup({icon = "👋", title, message, buttons = []}) {
+    document.getElementById("popupIcon").textContent = icon;
+    document.getElementById("popupTitle").textContent = title;
+    document.getElementById("popupMessage").textContent = message;
+
+    const actions = document.getElementById("popupActions");
+    actions.innerHTML = "";
+
+    buttons.forEach(info => {
+        const button = document.createElement("button");
+        button.textContent = info.text;
+        button.className = info.primary ? "btn-primary" : "btn-secondary";
+        button.onclick = () => {
+            document.getElementById("popupOverlay").classList.remove("show");
+            if (info.action) info.action();
+        };
+        actions.appendChild(button);
+    });
+
+    document.getElementById("popupOverlay").classList.add("show");
+}
+
+function confirmLogout(event) {
+    event.preventDefault();
+
+    showPopup({
+        icon: "🚪",
+        title: "Logout from Nexora?",
+        message: "Are you sure you want to leave your student account?",
+        buttons: [
+            {text: "Stay Here", primary: false},
+            {
+                text: "Yes, Logout",
+                primary: true,
+                action: () => {
+                    localStorage.removeItem("student");
+                    localStorage.removeItem("rememberedEmail");
+                    sessionStorage.removeItem("studentToken");
+                    showToast("You have been logged out.", "success");
+                    setTimeout(() => window.location.href = "login.html", 600);
+                }
+            }
+        ]
+    });
+}
+
+function attendanceStatus(value) {
+    if (value === null) return {label: "Unavailable", className: "warning"};
+    if (value >= 75) return {label: "Good", className: "good"};
+    if (value >= 65) return {label: "Low", className: "warning"};
+    return {label: "Below 65%", className: "low"};
+}
+
+async function loadAttendance(studentId) {
+    const table = document.getElementById("attendanceTable");
+
+    try {
+        const studentToken = sessionStorage.getItem("studentToken");
+
+if (!studentToken) {
+    window.location.href = "login.html";
+    return;
+}
+
+const response = await fetch(
+    `${API_BASE}/attendance/${encodeURIComponent(studentId)}`,
+    {
+        headers: {
+            "Authorization": "Bearer " + studentToken
+        }
+    }
+);
+
+        if (!response.ok) {
+            throw new Error("Could not fetch attendance from the server.");
+        }
+
+        const result = await response.json();
+
+        // Supports a direct array or an object containing an attendance array.
+        const attendance = Array.isArray(result) ? result :
+            (Array.isArray(result.attendance) ? result.attendance : []);
+
+        table.innerHTML = "";
+
+        if (attendance.length === 0) {
+            table.innerHTML =
+                '<tr><td colspan="5">No attendance records are available yet.</td></tr>';
+            document.getElementById("subjectCount").textContent = "0";
+            document.getElementById("averageAttendance").textContent = "—";
+            document.getElementById("eligibleSubjects").textContent = "0";
+            createChart([], []);
+            showToast("No attendance records have been added yet.", "info");
+            return;
+        }
+
+        const subjects = [];
+        const values = [];
+        let total = 0;
+        let validCount = 0;
+        let eligibleCount = 0;
+
+        attendance.forEach((item, index) => {
+            const subject = item.subject ?? item.subject_name ?? `Subject ${index + 1}`;
+            const rawValue = item.attendance ?? item.percentage;
+            const parsedValue = Number(rawValue);
+            const value = rawValue !== null && rawValue !== "" &&
+                          Number.isFinite(parsedValue) ? parsedValue : null;
+
+            const row = document.createElement("tr");
+            const numberCell = document.createElement("td");
+            const subjectCell = document.createElement("td");
+            const attendanceCell = document.createElement("td");
+            const progressCell = document.createElement("td");
+            const statusCell = document.createElement("td");
+
+            numberCell.textContent = index + 1;
+            subjectCell.textContent = subject;
+            attendanceCell.textContent = value === null ? "—" : `${value}%`;
+            attendanceCell.className = "attendance-value";
+
+            const track = document.createElement("div");
+            track.className = "progress-track";
+            const fill = document.createElement("div");
+            fill.className = "progress-fill";
+            fill.style.width = `${Math.max(0, Math.min(100, value ?? 0))}%`;
+            track.appendChild(fill);
+            progressCell.appendChild(track);
+
+            const status = attendanceStatus(value);
+            const badge = document.createElement("span");
+            badge.className = `status ${status.className}`;
+            badge.textContent = status.label;
+            statusCell.appendChild(badge);
+
+            row.append(numberCell, subjectCell, attendanceCell, progressCell, statusCell);
+            table.appendChild(row);
+
+            subjects.push(subject);
+            values.push(value);
+
+            if (value !== null) {
+                total += value;
+                validCount++;
+                if (value >= 75) eligibleCount++;
+            }
+        });
+
+        document.getElementById("subjectCount").textContent = attendance.length;
+        document.getElementById("averageAttendance").textContent =
+            validCount ? `${(total / validCount).toFixed(1)}%` : "—";
+        document.getElementById("eligibleSubjects").textContent = eligibleCount;
+
+        createChart(subjects, values);
+    } catch (error) {
+        table.innerHTML =
+            '<tr><td colspan="5">Unable to load attendance. Please check that the backend server is running.</td></tr>';
+        showToast("Attendance could not be loaded. Check your backend server.", "error");
+        createChart([], []);
+        console.error("Attendance loading error:", error);
+    } finally {
+        hideLoading();
+    }
+}
+
+function createChart(subjects, values) {
+    const canvas = document.getElementById("attendanceChart");
+
+    if (attendanceChart) {
+        attendanceChart.destroy();
+        attendanceChart = null;
+    }
+
+    attendanceChart = new Chart(canvas, {
+        type: "bar",
+        data: {
+            labels: subjects,
+            datasets: [{
+                label: "Attendance (%)",
+                data: values,
+                backgroundColor: [
+                    "#9b5de5", "#ec4899", "#b8a1f5",
+                    "#f9a8d4", "#8b5cf6", "#f472b6",
+                    "#c4b5fd", "#fbcfe8"
+                ],
+                borderColor: "#ffffff",
+                borderWidth: 1,
+                borderRadius: 8,
+                maxBarThickness: 55
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: { color: "#655879", usePointStyle: true }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: context => ` Attendance: ${context.parsed.y ?? "—"}%`
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: { display: true, text: "Attendance (%)" },
+                    ticks: { color: "#817794" },
+                    grid: { color: "#f0eafa" }
+                },
+                x: {
+                    title: { display: true, text: "Subjects" },
+                    ticks: { color: "#817794" },
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+}
+
+function initializePage() {
+    let student = null;
+
+    try {
+        student = JSON.parse(localStorage.getItem("student"));
+    } catch (error) {
+        console.error("Invalid student data:", error);
+    }
+
+    if (!student) {
+        hideLoading();
+        showPopup({
+            icon: "🔐",
+            title: "Login Required",
+            message: "Please sign in to view your attendance record.",
+            buttons: [{
+                text: "Go to Login",
+                primary: true,
+                action: () => window.location.href = "login.html"
+            }]
+        });
+        return;
+    }
+
+    document.getElementById("studentName").textContent = student.name || "Student";
+    document.getElementById("rollNo").textContent =
+        student.roll_no ?? student.rollNo ?? student.id ?? "—";
+    document.getElementById("courseName").textContent =
+        student.course || "B.Sc. Computer Science";
+
+    if (student.id === undefined || student.id === null) {
+        hideLoading();
+        document.getElementById("attendanceTable").innerHTML =
+            '<tr><td colspan="5">Student ID is missing. Please sign in again.</td></tr>';
+        showToast("Student ID is missing. Please sign in again.", "error");
+        return;
+    }
+
+    loadAttendance(student.id);
+}
+
+window.addEventListener("DOMContentLoaded", initializePage);
+</script>
+
+</body>
+</html>

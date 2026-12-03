@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Details - Nexora Campus</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #176b60;
+    --primary-dark: #104e47;
+    --mint: #d9f3e8;
+    --mint-light: #effaf4;
+    --cream: #fffdf5;
+    --text: #243b38;
+    --muted: #71817c;
+    --border: #dce9e2;
+    --orange: #f2a65a;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--mint-light);
+    color: var(--text);
+}
+
+.navbar {
+    background: var(--primary-dark);
+    color: white;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 15px #104e471c;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.back {
+    background: var(--cream);
+    color: var(--primary-dark);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.back:hover {
+    background: var(--mint);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 18px 30px;
+}
+
+.box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 22px #164e4110;
+}
+
+h1 {
+    color: var(--primary-dark);
+    font-size: 27px;
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    color: var(--primary);
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 11px;
+    overflow-wrap: anywhere;
+}
+
+.item b {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.item span {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.editbox {
+    display: none;
+    background: #f0faf4;
+    border: 1px solid #b7dfca;
+}
+
+.form-group {
+    margin-bottom: 13px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+.editbox input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c9ded3;
+    border-radius: 9px;
+    font-size: 14px;
+    background: white;
+    outline: none;
+}
+
+.editbox input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #176b6015;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.save, .cancel {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save {
+    background: var(--primary);
+    color: white;
+}
+
+.save:hover {
+    background: var(--primary-dark);
+}
+
+.cancel {
+    background: #e6eee9;
+    color: #344c45;
+}
+
+.save:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 350px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--mint);
+    color: var(--primary-dark);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f7fcf8;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+}
+
+.chart-wrap {
+    position: relative;
+    height: 330px;
+}
+
+.status {
+    display: none;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.status.error {
+    display: block;
+    background: #fff0ed;
+    color: #a33d2d;
+}
+
+.status.success {
+    display: block;
+    background: #e7f8ee;
+    color: #176b45;
+}
+
+.loading {
+    text-align: center;
+    padding: 25px;
+    color: var(--primary);
+}
+
+@media (max-width: 650px) {
+    .details, .row {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin-top: 18px;
+        padding: 0 12px 24px;
+    }
+
+    .box {
+        padding: 17px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .chart-wrap {
+        height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">🌿 Nexora Campus | Admin Panel</div>
+    <button class="back" onclick="location.href='admin-dashboard.html'">
+        ← Back to Dashboard
+    </button>
+</header>
+
+<main class="container">
+
+    <div id="status" class="status" role="status"></div>
+
+    <section class="box">
+        <h1 id="title">Student Details</h1>
+        <div id="details" class="loading">Loading student details...</div>
+    </section>
+
+    <section class="box editbox" id="editBox">
+        <h2>✏️ Edit Student Details</h2>
+
+        <div class="form-group">
+            <label for="eName">Student Name</label>
+            <input type="text" id="eName" placeholder="Enter student name">
+        </div>
+
+        <div class="form-group">
+            <label for="eEmail">Email Address</label>
+            <input type="email" id="eEmail" placeholder="Enter email address">
+        </div>
+
+        <div class="form-group">
+            <label for="eCourse">Course</label>
+            <input type="text" id="eCourse" placeholder="Enter course">
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label for="eMarks">Overall Marks (0–100)</label>
+                <input type="number" id="eMarks" min="0" max="100" step="any">
+            </div>
+
+            <div class="form-group">
+                <label for="eAttendance">Overall Attendance (0–100)</label>
+                <input type="number" id="eAttendance" min="0" max="100" step="any">
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="save" id="saveButton" onclick="saveEdit()">
+                Save Changes
+            </button>
+            <button class="cancel" onclick="closeEdit()">Cancel</button>
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>📚 Marks</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                    </tr>
+                </thead>
+                <tbody id="marksBody">
+                    <tr><td colspan="2" class="empty">Loading marks...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>📅 Attendance</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Attendance</th>
+                    </tr>
+                </thead>
+                <tbody id="attBody">
+                    <tr><td colspan="2" class="empty">Loading attendance...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="box">
+        <h2>📊 Analysis Report</h2>
+        <div class="chart-wrap">
+            <canvas id="analysisChart"></canvas>
+        </div>
+    </section>
+
+</main>
+
+<script>
+const API = "http://127.0.0.1:5000";
+const adminToken = sessionStorage.getItem("adminToken");
+
+if (!adminToken) {
+    window.location.replace("admin-login.html");
+}
+const params = new URLSearchParams(window.location.search);
+const studentId = params.get("id");
+const editMode = params.get("edit") === "true";
+
+let student = null;
+let marksData = [];
+let attendanceData = [];
+let chart = null;
+
+function showStatus(message, type = "error") {
+    const el = document.getElementById("status");
+    el.textContent = message;
+    el.className = "status " + type;
+}
+
+function getArray(data, key) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data[key])) return data[key];
+    return [];
+}
+
+function numberValue(value) {
+    if (value === null || value === undefined || value === "") return null;
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+}
+
+function displayValue(value) {
+    return value === null || value === undefined || value === ""
+        ? "—"
+        : String(value);
+}
+
+function addCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = displayValue(value);
+    row.appendChild(cell);
+}
+
+function addEmptyRow(body, message) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 2;
+    cell.className = "empty";
+    cell.textContent = message;
+    row.appendChild(cell);
+    body.replaceChildren(row);
+}
+
+async function fetchJSON(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            ...(options.headers || {}),
+            "Authorization": "Bearer " + adminToken
+        }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "Request failed (" + response.status + ")"
+        );
+    }
+
+    return data;
+}
+
+async function loadStudent() {
+    if (!studentId) {
+        showStatus("Student ID is missing. Please return to the admin dashboard.");
+        document.getElementById("details").textContent = "";
+        return;
+    }
+
+    try {
+        const results = await Promise.all([
+            fetchJSON(`${API}/student/${encodeURIComponent(studentId)}`),
+            fetchJSON(`${API}/marks/${encodeURIComponent(studentId)}`),
+            fetchJSON(`${API}/attendance/${encodeURIComponent(studentId)}`)
+        ]);
+
+        student = results[0];
+        marksData = getArray(results[1], "marks");
+        attendanceData = getArray(results[2], "attendance");
+
+        if (!student || !student.id) {
+            showStatus("Student not found. Please check the student ID.");
+            document.getElementById("details").textContent = "";
+            addEmptyRow(document.getElementById("marksBody"), "No student found.");
+            addEmptyRow(document.getElementById("attBody"), "No student found.");
+            return;
+        }
+
+        showStudentDetails();
+        showMarks();
+        showAttendance();
+        showChart();
+
+        if (editMode) openEdit();
+    } catch (error) {
+        showStatus(
+            "Could not load student data. Check that Flask is running and the API routes are available. " +
+            error.message
+        );
+        document.getElementById("details").textContent = "";
+        addEmptyRow(document.getElementById("marksBody"), "Marks could not be loaded.");
+        addEmptyRow(document.getElementById("attBody"), "Attendance could not be loaded.");
+    }
+}
+
+function showStudentDetails() {
+    document.getElementById("title").textContent =
+        (student.name || "Student") + " — Student Details";
+
+    const details = document.getElementById("details");
+    details.className = "details";
+    details.replaceChildren();
+
+    const fields = [
+        ["Name", student.name],
+        ["Roll Number", student.roll_no ?? student.rollNo ?? student.id],
+        ["Email", student.email],
+        ["Course", student.course],
+        ["Username", student.username],
+        ["Overall Marks", student.marks],
+        ["Overall Attendance", student.attendance == null ? null : student.attendance + "%"]
+    ];
+
+    fields.forEach(([label, value]) => {
+        const item = document.createElement("div");
+        item.className = "item";
+
+        const heading = document.createElement("b");
+        heading.textContent = label;
+
+        const content = document.createElement("span");
+        content.textContent = displayValue(value);
+
+        item.append(heading, content);
+        details.appendChild(item);
+    });
+}
+
+function showMarks() {
+    const body = document.getElementById("marksBody");
+    body.replaceChildren();
+
+    if (!marksData.length) {
+        addEmptyRow(body, "No marks records available.");
+        return;
+    }
+
+    marksData.forEach(item => {
+        const row = document.createElement("tr");
+        addCell(row, item.subject ?? item.subject_name);
+        addCell(row, item.marks ?? item.mark);
+        body.appendChild(row);
+    });
+}
+
+function showAttendance() {
+    const body = document.getElementById("attBody");
+    body.replaceChildren();
+
+    if (!attendanceData.length) {
+        addEmptyRow(body, "No attendance records available.");
+        return;
+    }
+
+    attendanceData.forEach(item => {
+        const row = document.createElement("tr");
+        addCell(row, item.subject ?? item.subject_name);
+
+        const value = item.attendance ?? item.percentage;
+        addCell(row, value == null ? "—" : value + "%");
+
+        body.appendChild(row);
+    });
+}
+
+function showChart() {
+    const labels = marksData.map(
+        (item, index) => item.subject ?? item.subject_name ?? `Subject ${index + 1}`
+    );
+
+    const marks = marksData.map(item => numberValue(item.marks ?? item.mark));
+
+    const attendanceBySubject = new Map();
+    attendanceData.forEach(item => {
+        const subject = item.subject ?? item.subject_name;
+        attendanceBySubject.set(
+            subject,
+            numberValue(item.attendance ?? item.percentage)
+        );
+    });
+
+    const attendance = marksData.map(item => {
+        const subject = item.subject ?? item.subject_name;
+        return attendanceBySubject.has(subject)
+            ? attendanceBySubject.get(subject)
+            : null;
+    });
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(document.getElementById("analysisChart"), {
+        type: "line",
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: "Marks",
+                    data: marks,
+                    borderColor: "#176b60",
+                    backgroundColor: "#176b6020",
+                    pointBackgroundColor: "#176b60",
+                    tension: 0.3,
+                    spanGaps: false
+                },
+                {
+                    label: "Attendance %",
+                    data: attendance,
+                    borderColor: "#f2a65a",
+                    backgroundColor: "#f2a65a20",
+                    pointBackgroundColor: "#f2a65a",
+                    tension: 0.3,
+                    spanGaps: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            scales: {
+                y: {
+                    min: 0,
+                    max: 100,
+                    title: {
+                        display: true,
+                        text: "Score / Percentage"
+                    }
+                }
+            },
+            plugins: {
+                legend: { position: "top" }
+            }
+        }
+    });
+}
+
+function openEdit() {
+    if (!student) return;
+
+    document.getElementById("editBox").style.display = "block";
+    document.getElementById("eName").value = student.name || "";
+    document.getElementById("eEmail").value = student.email || "";
+    document.getElementById("eCourse").value = student.course || "";
+    document.getElementById("eMarks").value = student.marks ?? "";
+    document.getElementById("eAttendance").value = student.attendance ?? "";
+
+    document.getElementById("editBox").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeEdit() {
+    document.getElementById("editBox").style.display = "none";
+}
+
+async function saveEdit() {
+    const name = document.getElementById("eName").value.trim();
+    const email = document.getElementById("eEmail").value.trim();
+    const course = document.getElementById("eCourse").value.trim();
+    const marksText = document.getElementById("eMarks").value;
+    const attendanceText = document.getElementById("eAttendance").value;
+    const marks = Number(marksText);
+    const attendance = Number(attendanceText);
+
+    if (!name || !email || !course) {
+        showStatus("Name, email and course are required.");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus("Please enter a valid email address.");
+        return;
+    }
+
+    if (
+        marksText === "" || attendanceText === "" ||
+        !Number.isFinite(marks) || !Number.isFinite(attendance) ||
+        marks < 0 || marks > 100 ||
+        attendance < 0 || attendance > 100
+    ) {
+        showStatus("Marks and attendance must both be between 0 and 100.");
+        return;
+    }
+
+    const button = document.getElementById("saveButton");
+    button.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+        const data = await fetchJSON(
+            `${API}/student/${encodeURIComponent(studentId)}`,
+            {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, course, marks, attendance })
+            }
+        );
+
+        if (data.success === false) {
+            throw new Error(data.message || "The update was not saved.");
+        }
+
+        showStatus(data.message || "Student details updated successfully.", "success");
+        await loadStudent();
+        closeEdit();
+    } catch (error) {
+        showStatus("Update failed: " + error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "Save Changes";
+    }
+}
+
+loadStudent();
+</script>
+
+</body>
+</html>

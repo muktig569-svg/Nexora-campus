@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Nexora Campus</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
+body{min-height:100vh;padding:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f3edff,#fff0f7,#e8e2ff);color:#28183e}
+.page{width:100%;max-width:1000px;display:grid;grid-template-columns:1fr 1.1fr;background:white;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px #35204b22}
+.welcome{padding:40px 32px;color:white;background:linear-gradient(145deg,#5030b5,#8755e8,#ed5ba8);display:flex;flex-direction:column;justify-content:space-between;min-height:600px}
+.logo{font-size:25px;font-weight:800}.logo span{color:#ffc5e5}
+.welcome h1{font-size:36px;line-height:1.2;margin:22px 0}
+.welcome p{font-size:14px;line-height:1.8;color:#f2eaff}
+.welcome ul{list-style:none;margin-top:25px}.welcome li{margin:14px 0;font-size:14px}
+.footer{font-size:12px;color:#eee2ff}
+.form-panel{padding:40px clamp(22px,5vw,55px);display:flex;flex-direction:column;justify-content:center}
+.heading{margin-bottom:24px}.heading h2{font-size:29px;margin-bottom:8px}.heading p{font-size:14px;color:#777187;line-height:1.6}
+.form-group{margin-bottom:16px}.form-group label{display:block;font-size:13px;font-weight:650;margin-bottom:8px}
+.form-group input,.form-group select{width:100%;padding:13px;border:1px solid #e4deef;border-radius:10px;outline:none;background:#fcfbff;color:#28183e;font-size:14px}
+.form-group input:focus,.form-group select:focus{border-color:#8054e8;box-shadow:0 0 0 3px #8054e81a}
+.password-wrap{position:relative}.password-wrap input{padding-right:65px}
+.toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:#7650dc;cursor:pointer;font-weight:bold}
+.primary-btn{width:100%;padding:14px;border:none;border-radius:11px;background:linear-gradient(100deg,#7654e8,#ed5ba8);color:white;font-size:15px;font-weight:700;cursor:pointer}
+.primary-btn:disabled{opacity:.7;cursor:wait}
+.login-link{text-align:center;margin-top:20px;color:#777187;font-size:13px}
+.login-link a,.back-link{color:#7654e8;font-weight:bold;text-decoration:none}
+.back-link{display:inline-block;margin-top:20px;font-size:13px}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay{position:fixed;inset:0;background:#180e2988;backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}
+.overlay.show{display:flex}
+.modal{width:100%;max-width:420px;background:white;border-radius:22px;padding:30px;text-align:center;box-shadow:0 25px 80px #0003;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.icon{width:65px;height:65px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;color:white;font-size:30px;background:linear-gradient(135deg,#7654e8,#ed5ba8)}
+.modal h2{font-size:24px;margin-bottom:10px}.modal p{color:#777187;font-size:14px;line-height:1.6;margin-bottom:20px}
+.secondary-btn{width:100%;margin-top:10px;padding:12px;background:white;border:1px solid #e4dcef;border-radius:10px;cursor:pointer;font-weight:650}
+.student-details{text-align:left;padding:14px;margin-bottom:20px;background:#f8f5ff;border:1px solid #eee6ff;border-radius:12px;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
+.student-details strong{color:#5837bb}
+@media(max-width:750px){.page{max-width:500px;grid-template-columns:1fr}.welcome{min-height:auto;padding:25px}.welcome h1{font-size:30px}.welcome ul{display:none}.footer{margin-top:25px}.form-panel{padding:28px 23px}}
+</style>
+</head>
+
+<body>
+
+<div class="page" id="page">
+    <section class="welcome">
+        <div class="logo">Nexora<span>.</span> Campus</div>
+        <div>
+            <h1>Create your account.<br>Shape your future.</h1>
+            <p>Join Nexora Campus to track your academic performance, check attendance and explore placement opportunities.</p>
+            <ul>
+                <li>✦ View your academic record</li>
+                <li>✦ Track marks and attendance</li>
+                <li>✦ Explore placement opportunities</li>
+            </ul>
+        </div>
+        <div class="footer">© 2026 Nexora Campus · Student Portal</div>
+    </section>
+
+    <section class="form-panel">
+        <div class="heading">
+            <h2>Create Account ✨</h2>
+            <p>Enter your details to get started.</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input id="name" type="text" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" type="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select id="course" required>
+                    <option value="">Select your course</option>
+                    <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                    <option value="BCA">BCA</option>
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="BBA">BBA</option>
+                    <option value="BA">BA</option>
+                    <option value="B.Com">B.Com</option>
+                    <option value="M.Sc. Computer Science">M.Sc. Computer Science</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Create Password</label>
+                <div class="password-wrap">
+                    <input id="password" type="password" placeholder="Enter password" required>
+                    <button class="toggle" type="button" onclick="togglePassword('password',this)">Show</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <div class="password-wrap">
+                    <input id="confirmPassword" type="password" placeholder="Confirm password" required>
+                    <button class="toggle" type="button" onclick="togglePassword('confirmPassword',this)">Show</button>
+                </div>
+            </div>
+
+            <button class="primary-btn" id="submitBtn" type="submit">Create Account</button>
+        </form>
+
+        <div class="login-link">Already registered? <a href="login.html">Sign In</a></div>
+        <a class="back-link" href="index.html">← Back to Home</a>
+    </section>
+</div>
+
+<div class="overlay" id="popupOverlay" role="dialog" aria-modal="true">
+    <div class="modal">
+        <div class="icon" id="popupIcon">✓</div>
+        <h2 id="popupTitle">Thank You!</h2>
+        <p id="popupMessage">Your account has been created successfully.</p>
+        <div class="student-details" id="studentDetails" hidden></div>
+        <button class="primary-btn" id="popupButton" type="button">Continue to Sign In</button>
+        <button class="secondary-btn" id="homeButton" type="button">Back to Home</button>
+    </div>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:5000";
+let redirectTimer = null;
+let registrationSucceeded = false;
+
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+    field.type = field.type === "password" ? "text" : "password";
+    button.textContent = field.type === "password" ? "Show" : "Hide";
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
+
+function closePopup() {
+    if (redirectTimer) {
+        clearTimeout(redirectTimer);
+        redirectTimer = null;
+    }
+    document.getElementById("popupOverlay").classList.remove("show");
+    document.getElementById("page").style.filter = "";
+}
+
+function showPopup(success, title, message, details = "") {
+    registrationSucceeded = success;
+
+    document.getElementById("popupIcon").textContent = success ? "✓" : "!";
+    document.getElementById("popupTitle").textContent = title;
+    document.getElementById("popupMessage").textContent = message;
+
+    const detailsBox = document.getElementById("studentDetails");
+    detailsBox.innerHTML = details;
+    detailsBox.hidden = !details;
+
+    document.getElementById("popupButton").textContent =
+        success ? "Continue to Sign In" : "Go to Sign In";
+
+    document.getElementById("page").style.filter = "blur(3px)";
+    document.getElementById("popupOverlay").classList.add("show");
+
+    if (redirectTimer) {
+        clearTimeout(redirectTimer);
+        redirectTimer = null;
+    }
+}
+document.getElementById("popupButton").addEventListener("click", function() {
+    closePopup();
+    window.location.href = new URL("login.html", window.location.href).href;
+});
+
+document.getElementById("homeButton").addEventListener("click", function() {
+    closePopup();
+    window.location.href = new URL("index.html", window.location.href).href;
+});
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const course = document.getElementById("course").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const button = document.getElementById("submitBtn");
+
+    if (password !== confirmPassword) {
+        showPopup(false, "Passwords Do Not Match", "Please enter the same password in both fields.");
+        return;
+    }
+
+    button.disabled = true;
+    button.innerHTML = '<span class="spinner"></span>Creating account...';
+
+    try {
+        const response = await fetch(`${API_URL}/register`, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({name, email, course, password})
+        });
+
+        const data = await response.json().catch(() => ({}));
+        const serverMessage = String(data.message || data.error || "");
+
+        if (
+            response.status === 409 ||
+            /email.*exists|already.*email|email.*already|already registered/i.test(serverMessage)
+        ) {
+            showPopup(false, "Email Already Exists", "This email is already registered. Please sign in with your existing account.");
+            return;
+        }
+
+        if (!response.ok || data.success === false || data.error) {
+            throw new Error(serverMessage || "Registration failed. Please try again.");
+        }
+
+        const rollNo = data.roll_no || data.rollNo || data.roll_number ||
+            (data.student && data.student.roll_no);
+
+        const details = `
+            <div><strong>Name:</strong> ${escapeHTML(data.name || name)}</div>
+            <div><strong>Email:</strong> ${escapeHTML(email)}</div>
+            <div><strong>Course:</strong> ${escapeHTML(course)}</div>
+            ${rollNo ? `<div><strong>Roll Number:</strong> ${escapeHTML(rollNo)}</div>` : ""}
+        `;
+
+        showPopup(
+            true,
+            "Thank You!",
+            "Your account has been created successfully. Please check your details and continue to sign in.",
+            details
+        );
+
+    } catch (error) {
+        showPopup(false, "Registration Failed", error.message || "Could not connect to the backend. Please try again.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Create Account";
+    }
+});
+</script>
+
+</body>
+</html>

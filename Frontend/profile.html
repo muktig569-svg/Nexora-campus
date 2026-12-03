@@ -1,0 +1,1011 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profiles | Nexora Campus</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #d96c57;
+    --primary-dark: #a94737;
+    --peach: #ffebe2;
+    --peach-light: #fff7f2;
+    --coral-light: #fff0ed;
+    --white: #ffffff;
+    --text: #40302e;
+    --muted: #81716d;
+    --border: #f0dcd4;
+    --green: #21845c;
+    --red: #c34646;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--peach-light);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.navbar {
+    background: var(--primary-dark);
+    color: white;
+    padding: 17px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 4px 16px #a947371b;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    border: none;
+    background: white;
+    color: var(--primary-dark);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: var(--peach);
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px 35px;
+}
+
+.heading {
+    text-align: center;
+    color: var(--primary-dark);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.search-box {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #d96c571c;
+}
+
+.search-box button {
+    padding: 13px 21px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.search-box button:hover {
+    background: var(--primary-dark);
+}
+
+.list-heading {
+    max-width: 1000px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.list-heading h2 {
+    color: var(--primary-dark);
+    font-size: 20px;
+}
+
+.count {
+    background: var(--peach);
+    color: var(--primary-dark);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.student-list {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.student-card {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #5d2d2110;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.student-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 23px #5d2d2118;
+    border-color: #e8b6a8;
+}
+
+.profile-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 50%;
+    background: var(--peach);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    color: var(--primary-dark);
+}
+
+.student-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.student-info h3 {
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.student-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.view-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.no-result {
+    text-align: center;
+    color: var(--muted);
+    grid-column: 1 / -1;
+    padding: 35px 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    line-height: 1.7;
+}
+
+.status {
+    display: none;
+    max-width: 1000px;
+    margin: 0 auto 18px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    line-height: 1.5;
+}
+
+.status.error {
+    display: block;
+    background: #fff0ed;
+    color: #a33131;
+}
+
+.status.success {
+    display: block;
+    background: #e9f8ef;
+    color: #176b45;
+}
+
+.details {
+    display: none;
+    max-width: 1000px;
+    margin: 26px auto;
+}
+
+.details-top {
+    background: linear-gradient(135deg, #ffebe2, #fff8f4);
+    border: 1px solid var(--border);
+    text-align: center;
+    padding: 28px 20px;
+    border-radius: 17px;
+    margin-bottom: 18px;
+}
+
+.big-icon {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 13px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #f2c6b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.details-top h2 {
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.details-top p {
+    color: var(--muted);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.info {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.info b {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+    letter-spacing: .4px;
+}
+
+.info span {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    margin-top: 19px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #5d2d2108;
+}
+
+.section-title {
+    background: var(--primary);
+    color: white;
+    padding: 15px 18px;
+    font-size: 17px;
+}
+
+.section-content {
+    padding: 18px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 320px;
+}
+
+th, td {
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: var(--peach);
+    color: var(--primary-dark);
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #fffaf7;
+}
+
+.good {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.low {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.report-item {
+    background: var(--peach-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    line-height: 1.6;
+}
+
+.report-item b {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.report-item span {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--primary-dark);
+}
+
+.performance-pill {
+    display: inline-block;
+    background: var(--peach);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 13px !important;
+}
+
+.chart-box {
+    position: relative;
+    height: 320px;
+    padding: 18px;
+    background: white;
+}
+
+.close-btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary-dark);
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.close-btn:hover {
+    background: var(--primary);
+}
+
+@media (max-width: 700px) {
+    .student-list {
+        grid-template-columns: 1fr;
+    }
+
+    .info-grid, .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 13px 25px;
+        margin-top: 22px;
+    }
+
+    .heading {
+        font-size: 25px;
+    }
+
+    .navbar {
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .student-card {
+        padding: 15px;
+    }
+
+    .chart-box {
+        height: 270px;
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="brand">🧡 Nexora Campus</div>
+    <div class="nav-actions">
+        <button class="nav-btn" onclick="goBack()">← Back</button>
+        <button class="nav-btn" onclick="window.print()">Print</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <h1 class="heading">Student Profiles</h1>
+    <p class="subtitle">Explore student details, academic performance and attendance.</p>
+
+    <div id="status" class="status" role="status"></div>
+
+    <div class="search-box" id="searchBox">
+        <input type="search" id="searchInput"
+            placeholder="Search by student name or roll number..."
+            autocomplete="off">
+        <button onclick="searchStudents()">Search</button>
+    </div>
+
+    <div id="listHeading" class="list-heading">
+        <h2>All Students</h2>
+        <span class="count" id="studentCount">Loading...</span>
+    </div>
+
+    <div class="student-list" id="studentList">
+        <div class="no-result">Loading student profiles...</div>
+    </div>
+
+    <section class="details" id="details">
+
+        <div class="details-top">
+            <div class="big-icon">👤</div>
+            <h2 id="detailName">Student Name</h2>
+            <p id="detailRoll">Roll Number</p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info">
+                <b>Email Address</b>
+                <span id="detailEmail">—</span>
+            </div>
+            <div class="info">
+                <b>Course</b>
+                <span id="detailCourse">—</span>
+            </div>
+            <div class="info">
+                <b>Overall Marks</b>
+                <span id="detailMarks">—</span>
+            </div>
+            <div class="info">
+                <b>Overall Attendance</b>
+                <span id="detailAttendance">—</span>
+            </div>
+        </div>
+
+        <section class="section">
+            <h3 class="section-title">📚 Subject-wise Marks</h3>
+            <div class="section-content table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Subject</th><th>Marks</th></tr>
+                    </thead>
+                    <tbody id="marksTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">📅 Subject-wise Attendance</h3>
+            <div class="section-content table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Subject</th><th>Attendance</th></tr>
+                    </thead>
+                    <tbody id="attendanceTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">📄 Student Performance Report</h3>
+            <div class="section-content">
+                <div class="report-grid">
+                    <div class="report-item">
+                        <b>Student</b><span id="reportName">—</span>
+                    </div>
+                    <div class="report-item">
+                        <b>Roll Number</b><span id="reportRoll">—</span>
+                    </div>
+                    <div class="report-item">
+                        <b>Total Subjects</b><span id="totalSubjects">0</span>
+                    </div>
+                    <div class="report-item">
+                        <b>Average Marks</b><span id="averageMarks">0%</span>
+                    </div>
+                    <div class="report-item">
+                        <b>Average Attendance</b><span id="averageAttendance">0%</span>
+                    </div>
+                    <div class="report-item">
+                        <b>Performance</b><span id="performanceStatus" class="performance-pill">—</span>
+                    </div>
+                    <div class="report-item">
+                        <b>Attendance Status</b><span id="attendanceStatus" class="performance-pill">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h3 class="section-title">📈 Student Analytics</h3>
+            <div class="section-content">
+                <p style="color:#81716d;line-height:1.6;margin-bottom:10px">
+                    Subject-wise marks and attendance graphs.
+                </p>
+                <h3 style="color:#a94737;margin:12px 0">Marks Graph</h3>
+                <div class="chart-box">
+                    <canvas id="marksChart"></canvas>
+                </div>
+                <h3 style="color:#a94737;margin:20px 0 12px">Attendance Graph</h3>
+                <div class="chart-box">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <button class="close-btn" onclick="closeDetails()">← Back to Students</button>
+    </section>
+
+</main>
+
+<script>
+const API = "http://127.0.0.1:5000";
+
+let students = [];
+let marksChart = null;
+let attendanceChart = null;
+let currentStudent = null;
+let requestNumber = 0;
+
+const $ = id => document.getElementById(id);
+
+function showStatus(message, type = "error") {
+    const el = $("status");
+    el.textContent = message;
+    el.className = "status " + type;
+}
+
+function clearStatus() {
+    $("status").textContent = "";
+    $("status").className = "status";
+}
+
+function unwrapArray(data, key) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data[key])) return data[key];
+    return [];
+}
+
+function val(value) {
+    return value === null || value === undefined || value === ""
+        ? "—"
+        : String(value);
+}
+
+function studentId(student) {
+    return student.id ?? student.student_id ?? student.roll_no ?? student.rollNo;
+}
+
+function studentRoll(student) {
+    return student.roll_no ?? student.rollNo ?? student.roll_number ?? student.id;
+}
+
+function subjectName(item, index) {
+    return item.subject ?? item.subject_name ?? `Subject ${index + 1}`;
+}
+
+function numeric(value) {
+    if (value === "" || value === null || value === undefined) return null;
+    const result = Number(value);
+    return Number.isFinite(result) ? result : null;
+}
+
+async function getJSON(url) {
+    const response = await fetch(url);
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.message || `Server error (${response.status})`);
+    }
+
+    return data;
+}
+
+function loadStudents() {
+    getJSON(`${API}/students`)
+        .then(data => {
+            students = unwrapArray(data, "students");
+            displayStudents(students);
+            $("studentCount").textContent = `${students.length} students`;
+            clearStatus();
+        })
+        .catch(error => {
+            $("studentCount").textContent = "Unavailable";
+            $("studentList").innerHTML =
+                '<div class="no-result">Unable to load students.<br>Please start the Flask backend and refresh this page.</div>';
+            showStatus("Could not load the student list. " + error.message);
+        });
+}
+
+function displayStudents(list) {
+    const listElement = $("studentList");
+    listElement.replaceChildren();
+    $("studentCount").textContent = `${list.length} students`;
+
+    if (!list.length) {
+        const empty = document.createElement("div");
+        empty.className = "no-result";
+        empty.textContent = "No students found. Try another name or roll number.";
+        listElement.appendChild(empty);
+        return;
+    }
+
+    list.forEach(student => {
+        const card = document.createElement("div");
+        card.className = "student-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `View ${student.name || "student"} profile`);
+
+        const icon = document.createElement("div");
+        icon.className = "profile-icon";
+        icon.textContent = "👤";
+
+        const info = document.createElement("div");
+        info.className = "student-info";
+
+        const name = document.createElement("h3");
+        name.textContent = val(student.name);
+
+        const roll = document.createElement("p");
+        roll.textContent = "Roll No. " + val(studentRoll(student));
+
+        const course = document.createElement("p");
+        course.textContent = val(student.course);
+
+        const action = document.createElement("div");
+        action.className = "view-label";
+        action.textContent = "VIEW PROFILE →";
+
+        info.append(name, roll, course, action);
+        card.append(icon, info);
+
+        card.addEventListener("click", () => showStudent(student));
+        card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                showStudent(student);
+            }
+        });
+
+        listElement.appendChild(card);
+    });
+}
+
+function searchStudents() {
+    const query = $("searchInput").value.toLowerCase().trim();
+
+    const filtered = students.filter(student => {
+        const name = String(student.name || "").toLowerCase();
+        const roll = String(studentRoll(student) ?? "").toLowerCase();
+        return name.includes(query) || roll.includes(query);
+    });
+
+    displayStudents(filtered);
+}
+
+async function showStudent(student) {
+    const id = studentId(student);
+
+    if (id === null || id === undefined || id === "") {
+        showStatus("This student record does not contain an ID. Check the /students API response.");
+        return;
+    }
+
+    currentStudent = student;
+    const thisRequest = ++requestNumber;
+    clearStatus();
+
+    $("detailName").textContent = val(student.name);
+    $("detailRoll").textContent = "Roll No. " + val(studentRoll(student));
+    $("detailEmail").textContent = val(student.email);
+    $("detailCourse").textContent = val(student.course);
+    $("detailMarks").textContent =
+        student.marks == null ? "—" : student.marks + "%";
+    $("detailAttendance").textContent =
+        student.attendance == null ? "—" : student.attendance + "%";
+    $("reportName").textContent = val(student.name);
+    $("reportRoll").textContent = val(studentRoll(student));
+
+    $("details").style.display = "block";
+    $("studentList").style.display = "none";
+    $("searchBox").style.display = "none";
+    $("listHeading").style.display = "none";
+
+    addEmptyRow($("marksTable"), "Loading marks...");
+    addEmptyRow($("attendanceTable"), "Loading attendance...");
+    $("totalSubjects").textContent = "—";
+    $("averageMarks").textContent = "—";
+    $("averageAttendance").textContent = "—";
+    $("performanceStatus").textContent = "Loading...";
+    $("attendanceStatus").textContent = "Loading...";
+
+    $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    try {
+        const encodedId = encodeURIComponent(id);
+
+        const [marksResponse, attendanceResponse] = await Promise.all([
+            getJSON(`${API}/marks/${encodedId}`),
+            getJSON(`${API}/attendance/${encodedId}`)
+        ]);
+
+        if (thisRequest !== requestNumber) return;
+
+        const marks = unwrapArray(marksResponse, "marks");
+        const attendance = unwrapArray(attendanceResponse, "attendance");
+
+        renderMarks(marks);
+        renderAttendance(attendance);
+        createReport(marks, attendance);
+        createMarksChart(marks);
+        createAttendanceChart(attendance);
+    } catch (error) {
+        if (thisRequest !== requestNumber) return;
+
+        addEmptyRow($("marksTable"), "Marks could not be loaded.");
+        addEmptyRow($("attendanceTable"), "Attendance could not be loaded.");
+        showStatus("Unable to load this student's academic records. " + error.message);
+    }
+}
+
+function addEmptyRow(table, message) {
+    table.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 2;
+    cell.textContent = message;
+    cell.style.textAlign = "center";
+    cell.style.color = "#81716d";
+    row.appendChild(cell);
+    table.appendChild(row);
+}
+
+function renderMarks(marks) {
+    const table = $("marksTable");
+    table.replaceChildren();
+
+    if (!marks.length) {
+        addEmptyRow(table, "No subject-wise marks available.");
+        return;
+    }
+
+    marks.forEach((item, index) => {
+        const row = document.createElement("tr");
+        const subject = document.createElement("td");
+        subject.textContent = subjectName(item, index);
+
+        const score = numeric(item.marks ?? item.mark);
+        const value = document.createElement("td");
+        value.textContent = score === null ? "—" : score;
+        if (score !== null) value.className = score >= 50 ? "good" : "low";
+
+        row.append(subject, value);
+        table.appendChild(row);
+    });
+}
+
+function renderAttendance(attendance) {
+    const table = $("attendanceTable");
+    table.replaceChildren();
+
+    if (!attendance.length) {
+        addEmptyRow(table, "No subject-wise attendance available.");
+        return;
+    }
+
+    attendance.forEach((item, index) => {
+        const row = document.createElement("tr");
+        const subject = document.createElement("td");
+        subject.textContent = subjectName(item, index);
+
+        const score = numeric(item.attendance ?? item.percentage);
+        const value = document.createElement("td");
+        value.textContent = score === null ? "—" : score + "%";
+        if (score !== null) value.className = score >= 75 ? "good" : "low";
+
+        row.append(subject, value);
+        table.appendChild(row);
+    });
+}
+
+function average(items, getter) {
+    const values = items.map(item => numeric(getter(item)))
+        .filter(value => value !== null);
+
+    if (!values.length) return null;
+
+    return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+function createReport(marks, attendance) {
+    const avgMarks = average(marks, item => item.marks ?? item.mark);
+    const avgAttendance = average(
+        attendance,
+        item => item.attendance ?? item.percentage
+    );
+
+    $("totalSubjects").textContent = marks.length;
+    $("averageMarks").textContent =
+        avgMarks === null ? "N/A" : avgMarks.toFixed(2) + "%";
+    $("averageAttendance").textContent =
+        avgAttendance === null ? "N/A" : avgAttendance.toFixed(2) + "%";
+
+    $("performanceStatus").textContent = avgMarks === null
+        ? "No marks data"
+        : avgMarks >= 50 ? "Good Performance" : "Needs Improvement";
+
+    $("attendanceStatus").textContent = avgAttendance === null
+        ? "No attendance data"
+        : avgAttendance >= 75 ? "Good Attendance" : "Low Attendance";
+}
+
+function createMarksChart(marks) {
+    if (marksChart) marksChart.destroy();
+
+    marksChart = new Chart($("marksChart"), {
+        type: "line",
+        data: {
+            labels: marks.map(subjectName),
+            datasets: [{
+                label: "Marks",
+                data: marks.map(item => numeric(item.marks ?? item.mark)),
+                borderColor: "#d96c57",
+                backgroundColor: "#d96c5725",
+                pointBackgroundColor: "#a94737",
+                fill: true,
+                tension: 0.3,
+                spanGaps: false
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: { display: true, text: "Marks" }
+                }
+            },
+            plugins: { legend: { position: "top" } }
+        }
+    });
+}
+
+function createAttendanceChart(attendance) {
+    if (attendanceChart) attendanceChart.destroy();
+
+    attendanceChart = new Chart($("attendanceChart"), {
+        type: "bar",
+        data: {
+            labels: attendance.map(subjectName),
+            datasets: [{
+                label: "Attendance %",
+                data: attendance.map(
+                    item => numeric(item.attendance ?? item.percentage)
+                ),
+                backgroundColor: "#edaa91",
+                borderColor: "#d96c57",
+                borderWidth: 1,
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    title: { display: true, text: "Attendance %" }
+                }
+            },
+            plugins: { legend: { position: "top" } }
+        }
+    });
+}
+
+function closeDetails() {
+    requestNumber++;
+    $("details").style.display = "none";
+    $("studentList").style.display = "grid";
+    $("searchBox").style.display = "flex";
+    $("listHeading").style.display = "flex";
+    $("searchInput").value = "";
+    displayStudents(students);
+    clearStatus();
+
+    if (marksChart) {
+        marksChart.destroy();
+        marksChart = null;
+    }
+
+    if (attendanceChart) {
+        attendanceChart.destroy();
+        attendanceChart = null;
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function goBack() {
+    if ($("details").style.display === "block") {
+        closeDetails();
+    } else {
+        window.location.href = "admin-dashboard.html";
+    }
+}
+
+loadStudents();
+</script>
+</body>
+</html>

@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nexora Campus | Student Performance & Placement</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark: #211136;
+            --purple: #7c3aed;
+            --pink: #ec4899;
+            --lavender: #ede9fe;
+            --text: #29213d;
+            --muted: #746b85;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #faf8ff;
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #eee7fa;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--dark);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            color: white;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            box-shadow: 0 6px 16px #7c3aed35;
+            font-size: 22px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .nav-btn:hover,
+        .main-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .signin {
+            color: var(--purple);
+            border: 1px solid #ddd0fb;
+            background: white;
+        }
+
+        .signup,
+        .admin {
+            color: white;
+            background: linear-gradient(135deg, var(--purple), var(--pink));
+            box-shadow: 0 5px 14px #7c3aed28;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 590px;
+            padding: 85px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 55px;
+            background:
+                radial-gradient(ellipse at 85% 15%, #f5d8ff 0%, transparent 34%),
+                radial-gradient(ellipse at 5% 90%, #e7ddff 0%, transparent 34%),
+                linear-gradient(120deg, #fbf9ff, #f4edff);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 640px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            margin-bottom: 25px;
+            border: 1px solid #e3d5ff;
+            border-radius: 30px;
+            color: #6d28d9;
+            background: #ffffffb8;
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .tag-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--pink);
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: clamp(40px, 5.2vw, 67px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        h1 span {
+            background: linear-gradient(100deg, #7c3aed, #db2777);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 580px;
+            margin-bottom: 30px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .main-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 23px;
+            border-radius: 11px;
+            background: linear-gradient(110deg, #7c3aed, #db2777);
+            color: white;
+            font-weight: 750;
+            box-shadow: 0 9px 22px #7c3aed35;
+            transition: 0.25s;
+        }
+
+        .secondary-btn {
+            padding: 14px 22px;
+            border-radius: 11px;
+            color: var(--dark);
+            background: white;
+            border: 1px solid #e6def2;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--purple);
+            color: var(--purple);
+        }
+
+        .hero-note {
+            margin-top: 25px;
+            color: #81768f;
+            font-size: 13px;
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            flex: 0 0 370px;
+            min-height: 390px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(140deg, #8b5cf6, #ec4899);
+            box-shadow: 0 25px 70px #8b5cf64a;
+            position: relative;
+        }
+
+        .visual-circle::before {
+            content: "";
+            position: absolute;
+            inset: -18px;
+            border: 1px solid #b9a0fa;
+            border-radius: 50%;
+        }
+
+        .cap {
+            font-size: 115px;
+            filter: drop-shadow(0 12px 10px #35105c38);
+        }
+
+        .floating-card {
+            position: absolute;
+            padding: 15px 18px;
+            border: 1px solid #ffffffc9;
+            border-radius: 15px;
+            background: #ffffffed;
+            box-shadow: 0 12px 35px #32165017;
+            backdrop-filter: blur(12px);
+        }
+
+        .floating-card strong {
+            display: block;
+            color: var(--dark);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .floating-card small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .card-top {
+            top: 25px;
+            right: -5px;
+        }
+
+        .card-bottom {
+            left: -5px;
+            bottom: 30px;
+        }
+
+        .mini-icon {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: #f1e8ff;
+            margin-right: 7px;
+        }
+
+        /* STATS */
+
+        .stats {
+            position: relative;
+            z-index: 2;
+            margin: -1px 7% 0;
+            padding: 28px 35px;
+            border-radius: 18px;
+            background: white;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border: 1px solid #eee7f8;
+            box-shadow: 0 15px 45px #3b185b0b;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 8px;
+        }
+
+        .stat strong {
+            display: block;
+            color: #6d28d9;
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .stat p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 95px 7%;
+            text-align: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: #9333ea;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            color: var(--dark);
+            font-size: clamp(29px, 4vw, 40px);
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            margin: 0 auto 42px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 23px;
+            text-align: left;
+        }
+
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 27px;
+            background: white;
+            border: 1px solid #eee7f8;
+            border-radius: 19px;
+            box-shadow: 0 8px 25px #32165006;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: #d8b4fe;
+            box-shadow: 0 18px 40px #7c3aed12;
+        }
+
+        .feature-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 58px;
+            height: 58px;
+            margin-bottom: 23px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, #ede9fe, #fce7f3);
+            font-size: 28px;
+        }
+
+        .feature-card h3 {
+            color: var(--dark);
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 70px 7%;
+            text-align: center;
+            background: linear-gradient(120deg, #25123e, #44216a);
+            color: white;
+        }
+
+        .about .eyebrow {
+            color: #e9b8ff;
+        }
+
+        .about h2 {
+            font-size: clamp(29px, 4vw, 39px);
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            color: #e4d9f1;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .about-btn {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(110deg, #8b5cf6, #ec4899);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 7%;
+            background: #190d2a;
+            color: #d5c7e6;
+            text-align: center;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: white;
+            font-size: 17px;
+        }
+
+        footer .footer-sub {
+            color: #a99ab9;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+            .hero {
+                gap: 25px;
+                padding-top: 65px;
+                padding-bottom: 65px;
+            }
+
+            .hero-visual {
+                flex-basis: 300px;
+                transform: scale(0.9);
+            }
+
+            .feature-grid {
+                gap: 15px;
+            }
+
+            .feature-card {
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            nav {
+                flex-direction: column;
+                padding: 16px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .nav-btn {
+                padding: 10px 13px;
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 6% 45px;
+            }
+
+            .hero-content {
+                margin: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                flex-basis: auto;
+                width: 100%;
+                min-height: 330px;
+                transform: scale(0.85);
+                margin-top: -5px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .stats {
+                margin: 0 5%;
+                padding: 20px 10px;
+                gap: 8px;
+            }
+
+            .stat strong {
+                font-size: 20px;
+            }
+
+            .stat p {
+                font-size: 12px;
+            }
+
+            .features {
+                padding: 70px 6%;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-card {
+                text-align: center;
+            }
+
+            .feature-icon {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .about {
+                padding: 60px 6%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-links {
+                gap: 7px;
+            }
+
+            .nav-btn {
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .hero-visual {
+                margin-left: -10px;
+                transform: scale(0.75);
+                margin-top: -30px;
+                margin-bottom: -25px;
+            }
+
+            h1 {
+                letter-spacing: -1px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat {
+                border-bottom: 1px solid #eee7f8;
+            }
+
+            .stat:last-child {
+                border-bottom: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="index.html" class="logo">
+            <span class="logo-icon">✦</span>
+            Nexora <span>Campus</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="login.html" class="nav-btn signin">Sign In</a>
+            <a href="student-register.html" class="nav-btn signup">Sign Up ↗</a>
+            <a href="admin-login.html" class="nav-btn admin">Admin Login</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="tag">
+                <span class="tag-dot"></span>
+                YOUR JOURNEY. YOUR FUTURE.
+            </div>
+
+            <h1>
+                Build Your Future<br>
+                with <span>Nexora Campus.</span>
+            </h1>
+
+            <p class="hero-description">
+                One smart platform for your academic performance,
+                attendance and placement journey. Track your progress,
+                discover opportunities and take the next step towards
+                your career.
+            </p>
+
+            <div class="hero-actions">
+                <a href="login.html" class="main-btn">
+                    Explore Dashboard <span>→</span>
+                </a>
+
+                <a href="student-register.html" class="secondary-btn">
+                    Create Account
+                </a>
+            </div>
+
+            <p class="hero-note">
+                ✨ A smarter way to manage your student journey.
+            </p>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-circle">
+                <div class="cap">🎓</div>
+            </div>
+
+            <div class="floating-card card-top">
+                <strong>
+                    <span class="mini-icon">📈</span>
+                    Your Progress
+                </strong>
+                <small>Keep moving forward!</small>
+            </div>
+
+            <div class="floating-card card-bottom">
+                <strong>
+                    <span class="mini-icon">💼</span>
+                    Career Ready
+                </strong>
+                <small>Your next opportunity awaits</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- HIGHLIGHTS -->
+    <section class="stats">
+        <div class="stat">
+            <strong>01</strong>
+            <p>Student Dashboard</p>
+        </div>
+
+        <div class="stat">
+            <strong>02</strong>
+            <p>Academic Tracking</p>
+        </div>
+
+        <div class="stat">
+            <strong>03</strong>
+            <p>Career Opportunities</p>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <span class="eyebrow">Everything in one place</span>
+
+        <h2 class="section-title">Designed for Your Success</h2>
+
+        <p class="section-description">
+            Simple tools to help you stay organised, understand
+            your performance and prepare for your future career.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Academic Performance</h3>
+                <p>
+                    Check your marks, subject-wise results and
+                    academic progress through your personal dashboard.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Attendance Tracking</h3>
+                <p>
+                    View your attendance records and monitor
+                    your attendance percentage in one place.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Placement Opportunities</h3>
+                <p>
+                    Explore available placement opportunities
+                    and submit applications through the portal.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <span class="eyebrow">Meet Nexora Campus</span>
+
+        <h2>Your Progress. Your Potential. Your Future.</h2>
+
+        <p>
+            Nexora Campus is a student performance and placement
+            management demonstration project. It brings academic
+            information, attendance records and placement features
+            together in one user-friendly experience.
+        </p>
+
+        <a href="student-register.html" class="about-btn">
+            Start Your Journey →
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <strong>✦ Nexora Campus</strong>
+
+        <p>Student Performance &amp; Placement Management System</p>
+
+        <p class="footer-sub">
+            © 2026 Nexora Campus. Academic project demonstration.
+        </p>
+    </footer>
+
+</body>
+</html>

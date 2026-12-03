@@ -1,0 +1,608 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Nexora Campus</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f5ff;
+    color: #33264d;
+}
+
+nav {
+    background: #7961a8;
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #eee5ff;
+}
+
+.logout {
+    background: #e6dafa;
+    color: #4b3475 !important;
+    padding: 8px 14px;
+    border-radius: 7px;
+}
+
+.title {
+    text-align: center;
+    padding: 48px 20px;
+    background: linear-gradient(135deg, #e8ddff, #f7f0ff, #eee8ff);
+}
+
+.title h1 {
+    color: #563c85;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.title p {
+    color: #6f6088;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.section-title {
+    color: #60458f;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card, .section-box {
+    background: white;
+    padding: 27px 22px;
+    border-radius: 16px;
+    box-shadow: 0 6px 22px rgba(91, 63, 139, 0.10);
+    border: 1px solid #eee5fb;
+}
+
+.card {
+    text-align: center;
+}
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 14px;
+}
+
+.card h2 {
+    color: #60458f;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #706681;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.card a {
+    color: #7955b3;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.section-box {
+    margin-top: 25px;
+    padding: 30px;
+}
+
+.section-box h2 {
+    color: #60458f;
+    margin-bottom: 17px;
+}
+
+.section-box p {
+    color: #665b78;
+    line-height: 1.8;
+}
+
+.faculty-title {
+    margin-top: 25px;
+    color: #60458f;
+}
+
+.faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.faculty-card {
+    background: #f8f4ff;
+    padding: 19px;
+    border-radius: 11px;
+    border-left: 5px solid #a58bd3;
+}
+
+.faculty-card strong {
+    color: #563c85;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.faculty-card span {
+    color: #786b8b;
+    font-size: 14px;
+}
+
+.placement-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.placement-item {
+    background: #f8f4ff;
+    padding: 20px;
+    border-radius: 11px;
+}
+
+.placement-item strong {
+    display: block;
+    color: #60458f;
+    margin-bottom: 8px;
+}
+
+.placement-item p {
+    color: #706681;
+    line-height: 1.7;
+}
+
+.social {
+    text-align: center;
+}
+
+.social h2 {
+    margin-bottom: 12px;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.social-buttons a {
+    background: #7961a8;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.social-buttons a:hover {
+    background: #60458f;
+    transform: translateY(-2px);
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    background: #7961a8;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 9px;
+}
+
+.back:hover {
+    background: #60458f;
+}
+
+footer {
+    background: #7961a8;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 40px;
+    line-height: 1.8;
+}
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #60458f;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #0002;
+    z-index: 1000;
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(35, 23, 55, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 999;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 40px #0002;
+}
+
+.modal h2 {
+    color: #60458f;
+    margin-bottom: 12px;
+}
+
+.modal p {
+    color: #706681;
+    line-height: 1.6;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.modal-buttons button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-btn {
+    background: #eee7f8;
+    color: #563c85;
+}
+
+.confirm-btn {
+    background: #7961a8;
+    color: white;
+}
+
+@media (max-width: 800px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .contact-grid,
+    .placement-box,
+    .faculty-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .title h1 {
+        font-size: 27px;
+    }
+
+    .section-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🎓 Nexora Campus</div>
+
+    <div class="nav-links">
+        <a href="dashboard.html">Home</a>
+        <a href="marks.html">Marks</a>
+        <a href="attandance.html">Attendance</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="placement.html">Placement</a>
+        <a href="report.html">Report</a>
+        <a href="contact.html">Contact</a>
+        <a href="#" class="logout" onclick="showLogout(event)">Logout</a>
+    </div>
+</nav>
+
+<section class="title">
+    <h1>📞 Contact & Campus Information</h1>
+    <p>Nexora Campus | Student Support, Faculty & Placement Information</p>
+</section>
+
+<div class="container">
+
+    <h2 class="section-title">🏫 Connect With Nexora Campus</h2>
+
+    <div class="contact-grid">
+
+        <div class="card">
+            <div class="icon">📍</div>
+            <h2>Campus Information</h2>
+            <p>
+                Nexora Campus<br>
+                Student Learning & Development Centre<br>
+                Academic and Technical Education
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">☎️</div>
+            <h2>Student Support</h2>
+            <p>
+                Need help with your academic profile,
+                marks, attendance or placement information?
+                Contact your department faculty for assistance.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h2>Online Portal</h2>
+            <p>
+                Access your student dashboard to check
+                academic performance, attendance,
+                analytics and career opportunities.
+                <br><br>
+                <a href="dashboard.html">Open Student Dashboard →</a>
+            </p>
+        </div>
+
+    </div>
+
+    <!-- DEPARTMENT -->
+
+    <div class="section-box">
+        <h2>💻 School of Engineering & Technology</h2>
+
+        <p>
+            Nexora Campus supports technical education,
+            computer science learning and professional
+            development through academic activities and
+            practical learning.
+        </p>
+
+        <br>
+
+        <p>
+            Students can focus on technical skills,
+            academic performance, project work,
+            faculty guidance and career preparation.
+        </p>
+
+        <h3 class="faculty-title">👨‍🏫 Department Faculty</h3>
+
+        <div class="faculty-grid">
+
+            <div class="faculty-card">
+                <strong>Amit Sagu</strong>
+                <span>Head of Department (HOD)</span>
+            </div>
+
+            <div class="faculty-card">
+                <strong>Daya Shankar Prasad</strong>
+                <span>Head of Department (HOD)</span>
+            </div>
+
+            <div class="faculty-card">
+                <strong>Naveen Deshwal</strong>
+                <span>Faculty / Teacher</span>
+            </div>
+
+            <div class="faculty-card">
+                <strong>Himanshi Chauhan</strong>
+                <span>Faculty / Teacher</span>
+            </div>
+
+            <div class="faculty-card">
+                <strong>Harshita Sorout</strong>
+                <span>Faculty / Teacher</span>
+            </div>
+
+            <div class="faculty-card">
+                <strong>Akshit Chopra</strong>
+                <span>Faculty / Teacher</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PLACEMENT -->
+
+    <div class="section-box">
+        <h2>💼 Training & Placement Cell</h2>
+
+        <p>
+            Nexora Campus helps students prepare for
+            career opportunities through skill development,
+            technical learning, interview preparation
+            and placement-related guidance.
+        </p>
+
+        <br>
+
+        <p>
+            Students can explore career paths, improve
+            professional skills and prepare for
+            recruitment opportunities.
+        </p>
+
+        <div class="placement-box">
+
+            <div class="placement-item">
+                <strong>🎯 Career Support</strong>
+                <p>
+                    Guidance to improve career readiness
+                    and professional skills.
+                </p>
+            </div>
+
+            <div class="placement-item">
+                <strong>🏢 Industry Readiness</strong>
+                <p>
+                    Build knowledge of workplace
+                    expectations and industry skills.
+                </p>
+            </div>
+
+            <div class="placement-item">
+                <strong>📋 Placement Opportunities</strong>
+                <p>
+                    Explore suitable job roles and
+                    prepare for recruitment activities.
+                </p>
+            </div>
+
+            <div class="placement-item">
+                <strong>📚 Training & Development</strong>
+                <p>
+                    Improve technical knowledge,
+                    communication and interview skills.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- NEXORA LINKS -->
+
+    <div class="section-box social">
+        <h2>🌐 Nexora Campus Online</h2>
+
+        <p>
+            Use these links to explore the student
+            portal and its available features.
+        </p>
+
+        <div class="social-buttons">
+            <a href="index.html">🏠 Home Page</a>
+            <a href="dashboard.html">🎓 Student Dashboard</a>
+            <a href="placement.html">💼 Placement Portal</a>
+            <a href="report.html">📊 Student Report</a>
+        </div>
+    </div>
+
+    <div style="text-align:center;">
+        <a href="dashboard.html" class="back">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <strong>Nexora Campus</strong><br>
+    Student Performance & Placement Management System<br>
+    Academic Learning • Performance Tracking • Career Development<br>
+    © 2026 Nexora Campus. All Rights Reserved.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal">
+        <h2>Logout Confirmation</h2>
+        <p>Are you sure you want to log out of Nexora Campus?</p>
+
+        <div class="modal-buttons">
+            <button class="cancel-btn" onclick="closeLogout()">Cancel</button>
+            <button class="confirm-btn" onclick="logout()">Yes, Logout</button>
+        </div>
+    </div>
+</div>
+
+<script>
+function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+}
+
+function showLogout(event) {
+    event.preventDefault();
+    document.getElementById("logoutModal").style.display = "flex";
+}
+
+function closeLogout() {
+    document.getElementById("logoutModal").style.display = "none";
+}
+
+function logout() {
+    localStorage.removeItem("student");
+    localStorage.removeItem("rememberedEmail");
+    window.location.href = "login.html";
+}
+
+document.getElementById("logoutModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeLogout();
+    }
+});
+</script>
+
+</body>
+</html>
